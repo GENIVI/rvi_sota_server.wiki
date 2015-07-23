@@ -9,8 +9,8 @@ The SOTA System includes a client and server, communicating using the RVI protoc
 
 The system architecture is illustrated here:
 
-![System Architecture Diagram](https://github.com/advancedtelematic/sota-server/raw/master/docs/architecture/System-Architecture-Diagram.svg)
+![System Architecture Diagram](images/System-Architecture-Diagram.png)
 
 The data model for the system is illustrated here:
 
-![Data Model Diagram](https://github.com/advancedtelematic/sota-server/raw/master/docs/architecture/Data-Model.svg)
+![Data Model Diagram](images/Data-Model.png)
