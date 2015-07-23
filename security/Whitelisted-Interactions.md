@@ -1,5 +1,3 @@
-# Whitelisted Interactions
-
 ## <a name='TOC'>Table of Contents</a>
 
 1. [SOTA-1](#sota-1) Add VIN and Package ([JIRA](https://advancedtelematic.atlassian.net/browse/SOTA-1))
