@@ -590,7 +590,7 @@ The implementation of the SOTA project is split into seven phases:
    * ~~<a name="SRV-CAPACITY-9">[SRV-CAPACITY-9](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-CAPACITY-9)</a> *SCALE* At no time shall transactional latency be greater than 500 msec.~~
    * ~~<a name="SRV-CAPACITY-10">[SRV-CAPACITY-10](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-CAPACITY-10)</a> *SCALE* Transactional latency is defined as the number of milliseconds elasped from that the transaction was read from the NIC to the time the result was sent back over the NIC.~~
    * ~~<a name="SRV-CAPACITY-11">[SRV-CAPACITY-11](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-CAPACITY-11)</a> *SCALE* A transaction is defined as a request sent from either a vehicle, an external system, or the Web UI to the system~~
-   * ~~<a name="SRV-CAPACITY-12">[SRV-CAPACITY-12](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-CAPACITY-12)</a> *SCALE* SRV-CAPCITY-4 to SRV-CAPACITY-11 shall be handled in parallel. ~~
+   * ~~<a name="SRV-CAPACITY-12">[SRV-CAPACITY-12](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-CAPACITY-12)</a> *SCALE* SRV-CAPCITY-4 to SRV-CAPACITY-11 shall be handled in parallel.~~
    * ~~<a name="SRV-CAPACITY-13">[SRV-CAPACITY-13](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-CAPACITY-13)</a> *SCALE* SRV-CAPACITY-1 - 12 applies both to the server and the external resolver.~~
 
 ### ~~<a name="SRV-BACKUP">[SRV-BACKUP](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-BACKUP)</a> Backup of Server and External Resolver~~
