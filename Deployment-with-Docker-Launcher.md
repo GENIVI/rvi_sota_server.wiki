@@ -34,7 +34,7 @@ ansible-playbook -i inventory launch-docker-hub.yml
 
 You'll get prompted for the IP you want to allow to connect to the docker daemon.
 
-**NOTE:** This depends on a properly configured `docker-launcher.yml`, even if
+**NOTE:** This depends on a properly configured `docker-launcher.yml`, even though
 it is not using Docker Launcher.
 
 To connect to the remote instance, find its IP from AWS Console and prepend your
