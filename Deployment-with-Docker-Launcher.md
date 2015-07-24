@@ -7,7 +7,7 @@ Docker Launcher launches projects using Docker and Ansible. It is a prerequisite
 ## Development System
 
 For deploying a development system to your local machine, make sure you have
-Docker Launcher and Docker installed and configured to your liking.
+Docker Launcher and Docker installed and configured to your liking. Docker Launcher currently requires Docker >= v.1.6.1 and Ansible v.1.9.2. Ansible 2.x has not yet been tested, and is not guaranteed to work.
 
 Then copy `docker-launcher.yml.example` to `docker-launcher.yml` and edit it to
 match your preferences. You can then deploy a development system with
@@ -15,6 +15,8 @@ match your preferences. You can then deploy a development system with
 ```sh
 docker-launcher -c docker-launcher.yml deploy-sota-local.yml
 ```
+
+For a local deployment, a Docker Hub password is not actually required. When prompted for one, you can just press enter to continue.
 
 To stop the running system run
 
