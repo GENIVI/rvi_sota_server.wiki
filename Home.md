@@ -15,9 +15,9 @@ This project also houses common resources for the sub-projects including:
 
 The [sota_client](https://github.com/advancedtelematic/sota_client) project builds an RPM that can be installed on a target system, and includes Yocto recipes to allow it to be built into a GENIVI Demo Platform or AGL Reference Platform image.
 
-For the server-side components, this project includes a [docker_laucher](https://github.com/advancedtelematic/docker_launcher) configuration file to allow the cluster of components to be deployed conveniently to a developer machine or IaaS cloud (e.g. AWS)
+For the server-side components, this project includes a [docker_laucher](https://github.com/advancedtelematic/docker_launcher) configuration file to allow the cluster of components to be deployed conveniently to a developer machine. In future versions, it will also include docker-launcher configuration files to deploy to an IaaS cloud (e.g. AWS).
 
-See [docs/docker-launcher.md](https://github.com/advancedtelematic/sota-server/master/docs/docker-launcher.md) for deploying developement or production systems with Docker Launcher
+See [docs/docker-launcher.md](https://github.com/advancedtelematic/sota-server/master/docs/docker-launcher.md) for deploying developement or production systems with Docker Launcher.
 
 ## Contributing
 
@@ -56,8 +56,7 @@ This will apply any new migrations in src/main/resources/db/migration, and keep 
 
 ## Database Migrations
 
-Never make changes to migrations that already exist. Add columns by creating a new migration with an
-'ALTER TABLE' statement.
+Never make changes to migrations that already exist. Add columns by creating a new migration with an 'ALTER TABLE' statement.
 
 If someone else has added a migration, run `sbt core/flywayMigrate` to update your local database.
 
@@ -66,11 +65,9 @@ If someone else has added a migration, run `sbt core/flywayMigrate` to update yo
 
 ### Table names are UpperCamelCase Singular.
 
-Table names should be the same as the Scala domain object that represents them (if it exists). By using the same
-casing rules as Scala, the domain object and SQL table names can match exactly.
+Table names should be the same as the Scala domain object that represents them (if it exists). By using the same casing rules as Scala, the domain object and SQL table names can match exactly.
 
-For more arguments on the singular/plural naming, see
-http://stackoverflow.com/questions/338156/table-naming-dilemma-singular-vs-plural-names
+For more arguments on the singular/plural naming, see http://stackoverflow.com/questions/338156/table-naming-dilemma-singular-vs-plural-names
 
 ### Column names are lowerCamelCase
 
@@ -95,17 +92,17 @@ rather than:
     );
                                                                                                                                                                              105,1         Bot
 
+<!---
+
 # Build Instructions
 
 ## Client
 
+
+
 ## Server
 
-### Core
-
-### Web Server
-
-### External Resolver
+The sota-server project, including the Core, External Resolver, and Web Server, should build simply using `sbt`.
 
 # Test Configuration and Execution
 
@@ -125,8 +122,7 @@ For the server-side components, this project includes a [Docker Launcher](https:
 
 ### Local
 
-For deploying a development system to your local machine, make sure you have
-Docker Launcher and Docker installed and configured to your liking.
+For deploying a development system to your local machine, make sure you have Docker Launcher and Docker installed and configured to your liking.
 
 Then copy `docker-launcher.yml.example` to `docker-launcher.yml` and edit it to
 match your preferences. You can then deploy a development system with
@@ -158,4 +154,4 @@ To stop the running system run
 ```sh
 docker-launcher --teardown -c docker-launcher.yml deploy-sota-aws.yml
 ```
-
+-->
