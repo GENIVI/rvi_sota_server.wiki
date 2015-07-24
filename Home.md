@@ -11,13 +11,13 @@ This project also houses common resources for the sub-projects including:
  - [Development process documentation](#process)
  - [Installation / deployment documentation and scripts](#install_deploy)
 
-## <a name="install_deploy">Deployment / Installation</a>
+## Deployment / Installation [install_deploy]
 
-The [sota_client](https://github.com/advancedtelematic/sota_client) project builds an RPM that can be installed on a target system, and includes Yocto recipes to allow it to be built into a GENIVI Demo Platform or AGL Reference Platform image.
+The [sota_client](https://github.com/advancedtelematic/sota-client) project builds an RPM that can be installed on a target system, and includes Yocto recipes to allow it to be built into a GENIVI Demo Platform or AGL Reference Platform image.
 
-For the server-side components, this project includes a [docker_laucher](https://github.com/advancedtelematic/docker_launcher) configuration file to allow the cluster of components to be deployed conveniently to a developer machine. In future versions, it will also include docker-launcher configuration files to deploy to an IaaS cloud (e.g. AWS).
+For the server-side components, this project includes a [docker-laucher](https://github.com/advancedtelematic/docker-launcher) configuration file to allow the cluster of components to be deployed conveniently to a developer machine. In future versions, it will also include docker-launcher configuration files to deploy to an IaaS cloud (e.g. AWS).
 
-See [docs/docker-launcher.md](https://github.com/advancedtelematic/sota-server/master/docs/docker-launcher.md) for deploying developement or production systems with Docker Launcher.
+See [Deployment with Docker Launcher](Deployment-with-Docker-Launcher) for deploying developement or production systems with Docker Launcher.
 
 ### Local
 
@@ -43,7 +43,7 @@ All code contributed to this project must be licensed under the MPL v2 license, 
 
 ### <a name="style">Coding Style</a>
 
-You can find documentation of the expected <a href="Scala-Styleguide">Scala code style on the Wiki</a>.
+You can find documentation of the expected [Scala code style on the Wiki](Scala-Styleguide).
 
 ### <a name="process">Development Process</a>
 

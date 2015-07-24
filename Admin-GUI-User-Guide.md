@@ -36,8 +36,4 @@ To add a software package, you will need to upload a package file and give it a 
 
 ### Creating a basic filter
 
-TODO SOTA-2/38
-
 ## Triggering Updates
-
-TODO SOTA-3/39
