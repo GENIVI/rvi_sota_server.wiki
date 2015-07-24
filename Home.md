@@ -48,7 +48,7 @@ For development, a local MariaDB install is required. Create a new database call
     CREATE USER 'sota'@'localhost' IDENTIFIED BY 's0ta';
     GRANT ALL PRIVILEGES ON sota . * TO 'sota'@'localhost';
     FLUSH PRIVILEGES;
-```sql
+```
 
 To update the database schema, run:
 
