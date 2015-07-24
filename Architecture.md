@@ -5,7 +5,8 @@ The SOTA System includes a client and server, communicating using the RVI protoc
  - [core](https://github.com/advancedtelematic/sota-server/tree/master/core) - The central component of the SOTA server that implements package queuing and distribution
  - [external-resolver](https://github.com/advancedtelematic/sota-server/tree/master/external-resolver) - An implementation of a package resolution server, which maps VINs to a list of software components to be installed on a vehicle
  - [web-server](https://github.com/advancedtelematic/sota-server/tree/master/web-server) - The web interface to the SOTA server, allowing administration of vehicles and software components
- - [sota_client](https://github.com/advancedtelematic/sota_client) - The vehicle-resident SOTA download client
+ 
+ The client is a standalone project hosted [here](https://github.com/advancedtelematic/sota-client).
 
 The system architecture is illustrated here:
 

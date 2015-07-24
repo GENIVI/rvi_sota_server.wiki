@@ -1,5 +1,7 @@
 # SOTA Admin GUI User Manual
 
+This is the user manual for the SOTA admin web GUI. Development is in an early stage, but this document will be updated as features are added.
+
 ## Signing in
 
 Once the sota-server is built and running, the Admin Browser will be available at <http://localhost:9000>. User authentication is not yet implemented.
