@@ -42,11 +42,13 @@ Developers must only implement functionality for which there is an associated re
 
 For development, a local MariaDB install is required. Create a new database called 'sota':
 
+```sql
     mysql -u root -p
     CREATE DATABASE sota;
     CREATE USER 'sota'@'localhost' IDENTIFIED BY 's0ta';
     GRANT ALL PRIVILEGES ON sota . * TO 'sota'@'localhost';
     FLUSH PRIVILEGES;
+```sql
 
 To update the database schema, run:
 
@@ -78,7 +80,7 @@ Lower camel case column names should match scala property names.
 
 For example:
 
-```mysql
+```sql
     -- Good
     CREATE TABLE Person (
       id int PRIMARY KEY,
@@ -88,7 +90,7 @@ For example:
 
 rather than:
 
-```mysql
+```sql
     -- BAD
     CREATE TABLE Person (
       personId int PRIMARY KEY, -- BAD: should be 'id'
