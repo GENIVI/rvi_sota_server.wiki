@@ -19,6 +19,22 @@ For the server-side components, this project includes a [docker_laucher](https:/
 
 See [docs/docker-launcher.md](https://github.com/advancedtelematic/sota-server/master/docs/docker-launcher.md) for deploying developement or production systems with Docker Launcher.
 
+### Local
+
+For deploying a development system to your local machine, make sure you have Docker Launcher and Docker installed and configured to your liking.
+
+Then copy `docker-launcher.yml.example` to `docker-launcher.yml` and edit it to match your preferences. You can then deploy a development system with
+
+```sh
+docker-launcher -c docker-launcher.yml deploy-sota-local.yml
+```
+
+To stop the running system run
+
+```sh
+docker-launcher --teardown -c docker-launcher.yml deploy-sota-local.yml
+```
+
 ## Contributing
 
 This project is developed entirely in the open, on public mailing lists and with public code reviews. To participate in development discussions, please subscribe to the [automotive-eg-rvi](https://lists.linuxfoundation.org/mailman/listinfo/automotive-eg-rvi) mailing list, or join the #automotive channel on Freenode. Code is reviewed on [gerrit](https://gerrithub.io). Development is planned and issues are tracked in [JIRA](https://www.atlassian.com/software/jira).
@@ -90,7 +106,7 @@ rather than:
       personId int PRIMARY KEY, -- BAD: should be 'id'
       ...
     );
-                                                                                                                                                                             105,1         Bot
+
 
 <!---
 
