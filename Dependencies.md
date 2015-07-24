@@ -3,14 +3,14 @@
 ### Javascript libraries
 
 Name | Description | Version | License | Source code URL | Source Repository URL / Binary Source
-----------------------------------------------------------------------------------------------------
+---- | ----------- | ------- | ------- | --------------- | --------------------------------------
 ReactJS | Front-end JS Framework | 0.13.3 | BSD | https://github.com/facebook/react |
 Bootstrap | Web UI Framework | 3.3.5 | MIT | https://github.com/twbs/bootstrap |
 
 ### Java / Scala Libraries
 
 Group | Artefact | Version | License
----------------------------------------
+----- | -------- | ------- | ------------
 com.github.nscala-time | nscala-time_2.11 | 2.0.0 | Apache | 
 com.sksamuel.scapegoat | scalac-scapegoat-plugin_2.11 | 1.0.0 | Apache License, Version 2.0 | 
 com.sksamuel.scapegoat | scalac-scapegoat-plugin_2.11 | 1.0.0 | Apache License, Version 2.0 | 
