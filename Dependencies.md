@@ -1,4 +1,4 @@
-## Web Server
+## Web Client
 
 ### Javascript libraries
 
@@ -6,6 +6,8 @@ Name | Description | Version | License | Source code URL | Source Repository URL
 ---- | ----------- | ------- | ------- | --------------- | --------------------------------------
 ReactJS | Front-end JS Framework | 0.13.3 | BSD | https://github.com/facebook/react |
 Bootstrap | Web UI Framework | 3.3.5 | MIT | https://github.com/twbs/bootstrap |
+
+## SOTA Server
 
 ### Java / Scala Libraries
 
