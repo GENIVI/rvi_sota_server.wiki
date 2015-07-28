@@ -193,7 +193,7 @@ The implementation of the SOTA project is split into seven phases:
    * <a name="DEV-7">[DEV-7](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-7)</a> *FIRST* The device shall validate the integrity of the update. Will be covered by RVI
    * <a name="DEV-8">[DEV-8](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-8)</a> *FIRST* The device shall authenticate the identity of the sender. Will be covered by RVI
    * <a name="DEV-9">[DEV-9](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-9)</a> *FIRST* The device shall authorize the sender. Will be covered by RVI
-   * ~~<a name="DEV-10">[DEV-10](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-10)</a> *FIRST* The device shall interface with the local package manager ~~
+   * ~~<a name="DEV-10">[DEV-10](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-10)</a> *FIRST* The device shall interface with the local package manager~~
    * ~~<a name="DEV-11">[DEV-11](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-11)</a> *INST* The device shall report installation success back to the SOTA server. Forwarded by SOTA Server to external resolver so that it can maintain a list of currently installed packages.~~
    * <a name="DEV-12">[DEV-12](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-12)</a> *INST* The device shall report installation failure back to the SOTA server. Installa
    * <a name="DEV-13">[DEV-13](https://github.com/advancedtelematic/sota-server/wiki/Requirements#DEV-13)</a> *INST* In case of installation failure, the device shall report an error code and an error text back to the server
@@ -635,7 +635,7 @@ The implementation of the SOTA project is split into seven phases:
 
    * ~~<a name="SRV-MON-1">[SRV-MON-1](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-1)</a> *SCALE* The system shall be monitorable via SNMP, graphite, or similar open standard~~
    * ~~<a name="SRV-MON-2">[SRV-MON-2](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-2)</a> *SCALE* All SRV-MON requirements above and below applies both to the server and the extrernal resolver.~~
-   * ~~<a name="SRV-MON-ALARM-1">[SRV-MON-ALARM-1](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-ALARM-1)</a> *SCALE* Monitoring shall provide alarms ~~
+   * ~~<a name="SRV-MON-ALARM-1">[SRV-MON-ALARM-1](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-ALARM-1)</a> *SCALE* Monitoring shall provide alarms~~
    * ~~<a name="SRV-MON-ALARM-2">[SRV-MON-ALARM-2](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-ALARM-2)</a> *SCALE* Alarms shall be triggered by resource exhaustion~~
    * ~~<a name="SRV-MON-ALARM-3">[SRV-MON-ALARM-3](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-ALARM-3)</a> *SCALE* Alarms shall be triggered by software component failures and restarts~~
    * ~~<a name="SRV-MON-ALARM-4">[SRV-MON-ALARM-4](https://github.com/advancedtelematic/sota-server/wiki/Requirements#SRV-MON-ALARM-4)</a> *SCALE* Alarms shall be triggered by excessive latency~~
@@ -719,7 +719,7 @@ The implementation of the SOTA project is split into seven phases:
    * [DEV-7](#DEV-7) The device shall validate the integrity of the update. Will be covered by RVI
    * [DEV-8](#DEV-8) The device shall authenticate the identity of the sender. Will be covered by RVI
    * [DEV-9](#DEV-9) The device shall authorize the sender. Will be covered by RVI
-   * ~~[DEV-10](#DEV-10) The device shall interface with the local package manager ~~
+   * ~~[DEV-10](#DEV-10) The device shall interface with the local package manager~~
    * [DEV-19](#DEV-19) The device shall use RVI for all server communication.
    * [DEV-20](#DEV-20) The device software shall execute on top of the latest version of Genivi Demo Platform
    * [DEV-21](#DEV-21) The device software shall execute on top of the latest version of Automotive Grade Linux Distribution
@@ -1121,7 +1121,7 @@ The implementation of the SOTA project is split into seven phases:
    * ~~[SRV-LOGGING-6](#SRV-LOGGING-6) SRV-LOGGING-1 - 5  applies both to the server and the external resolver.~~
    * ~~[SRV-MON-1](#SRV-MON-1) The system shall be monitorable via SNMP, graphite, or similar open standard~~
    * ~~[SRV-MON-2](#SRV-MON-2) All SRV-MON requirements above and below applies both to the server and the extrernal resolver.~~
-   * ~~[SRV-MON-ALARM-1](#SRV-MON-ALARM-1) Monitoring shall provide alarms ~~
+   * ~~[SRV-MON-ALARM-1](#SRV-MON-ALARM-1) Monitoring shall provide alarms~~
    * ~~[SRV-MON-ALARM-2](#SRV-MON-ALARM-2) Alarms shall be triggered by resource exhaustion~~
    * ~~[SRV-MON-ALARM-3](#SRV-MON-ALARM-3) Alarms shall be triggered by software component failures and restarts~~
    * ~~[SRV-MON-ALARM-4](#SRV-MON-ALARM-4) Alarms shall be triggered by excessive latency~~
