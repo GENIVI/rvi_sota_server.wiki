@@ -121,13 +121,126 @@
 
 ### <a name="VIN-SEARCH">[VIN-SEARCH](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-SEARCH) Search for VINs</a>
 
+Searches and retrieves one or more VINs with their Packages and Components
+
+   - Actors
+
+       * Web Server
+       * SOTA Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A SEARCH-VIN command is sent from Web Server to SOTA Server. VIN is searched for using POSIX-style regular expressions.
+       * E2 - The SOTA Server Database is searched for all VINs matching the given expression.
+       * E3 - For each retrieved VIN, the part numbers of all installed Components are retrieved by the Web Server from the Resolver(!)
+       * E4 - For each retrieved VIN, the IDs of all Installed Packages are retrieved
+       * E5 - All matching VINs, with their retrieved Components and Installed Packages are returned by SOTA Server to Web Server
+
+   - Exceptions
+
+       * None
+
 ### <a name="VIN-SET-DATA-PLAN">[VIN-SET-DATA-PLAN](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-SET-DATA-PLAN) Associate Data Plan with VIN</a>
+
+Associates a previously created data plan with a given VIN
+
+   - Actors
+
+       * Web Server
+       * SOTA Server
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A SET-VIN-DATA-PLAN command is sent from Web Server to SOTA Server with VIN and Data Plan ID.
+       * E2 - The VIN is retrieved from the SOTA Server Database
+       * E3 - The Data Plan is retrieved from the SOTA Server Database
+       * E4 - A success code is sent back to the Web Server
+
+   - Exceptions
+
+       * X1 - VIN does not exist. Triggered by E2
+       * X2 - Data Plan does not exist. Triggered by E3
 
 ### <a name="VIN-GET-UPDATE-HISTORY">[VIN-GET-UPDATE-HISTORY](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-GET-UPDATE-HISTORY) Get installation history for VIN</a>
 
+All install requests, failed, pending, in-flight or completed are returned.
+
+   - Actors
+
+       * Web Server
+       * SOTA Server
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A GET-VIN-PACKAGE-HISTORY command is sent from Web Server to SOTA Server with a VIN.
+       * E2 - The provided VIN number is retrieved from the SOTA Server Database
+       * E3 - All updates, completed, failed, in-flight or pending targeting the provided VIN are retieved from the SOTA Server Database, together with the IDs of all Packages included in the update for each VIN
+       * E4 - A success code is sent back to the Web Server, with all updates, their package IDs, their status, and the completion / failure date
+
+   - Exceptions
+
+       * X1 - VIN does not exist. Triggered by E2
+
 ### <a name="PACKAGE-ADD">[PACKAGE-ADD](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PACKAGE-ADD) Register a new Package with SOTA Server and External Resolver</a>
 
+Add a software Package that can be pushed to a specific Component on a VIN
+
+   - Actors
+
+       * Web Server
+       * SOTA Server
+
+   - Preconditions
+
+       * Software package does not already exist 
+
+   - Steps
+
+       * E1 - An ADD-SOFTWARE-PACKAGE command is sent from Web Server to SOTA Server, together with an ID string, a version (major.minor.patch), a description, and a vendor
+       * E2 - Software Package is added to SOTA Server Database
+       * E3 - An ADD-SOFTWARE-PACKAGE command is sent from Web Server to External Resolver together with an ID string.
+       * E4 - Software Package is added to External Resolver database
+       * E5 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - Software Package with same ID String and Version is already registered with SOTA Server. Triggered by E2
+
 ### <a name="PACKAGE-SEARCH">[PACKAGE-SEARCH](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PACKAGE-SEARCH) Search for a Package</a>
+
+Searches and retrieves data for software Packages from the system
+
+   - Actors
+
+       * Web Server
+       * SOTA Server
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A SEARCH-PACKAGE command is sent from Web Server to SOTA Server with a regular expression formatted Package ID and version string
+       * E2 - The SOTA Server Database is searched for all Packages matching the search criteria.
+       * E3 - All matching Package IDs, with their version, vendor and descriptions are returned.
+
+   - Exceptions
+
+       * None
 
 ### <a name="PLAN-ADD">[PLAN-ADD](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PLAN-ADD) Register a new Data Plan</a>
 
@@ -159,23 +272,285 @@
 
 ### <a name="COMP-ADD">[COMP-ADD](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#COMP-ADD) Add a Component</a>
 
+Adds a component that can subsequently be associated with one or more VINs
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - An ADD-COMPONENT command is sent from Web Server to External Resolver
+       * E2 - The Component is added to External Resolver Database
+       * E3 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - If Component exists, X1 is executed. Triggered at E1.
+
+
 ### <a name="VIN-ADD-COMP">[VIN-ADD-COMP](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-ADD-COMP) Associate a Component with a VIN</a>
+
+Associates a previously configured Component with a VIN, indicating that the VIN has the given part number installed
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - An ADD-COMPONENT command is sent from Web Server to External Resolver
+       * E2 - The provided VIN is retrieved from External Resolver Database
+       * E3 - The provided Component is retrieved from External Resolver Database
+       * E4 - The part provided Component is marked as installed on the VIN in External Resolver Database
+       * E5 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - VIN does not exist - an error code is sent back to Web Server. Triggered at E2 if VIN does not exist.
+       * X2 - Component does not exist - an error code is sent back to Web Server. Triggered at E3 if Component does not exist.
+
+   - Postconditions
+
+       * The association is registered in the External Resolver, and searchable with [VIN-SEARCH-BY-COMP](#VIN-SEARCH-BY-COMP) and [COMP-SEARCH-BY-VIN](#COMP-SEARCH-BY-VIN)
 
 ### <a name="VIN-ADD-PACKAGE">[VIN-ADD-PACKAGE](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-ADD-PACKAGE) Associate a Package with a VIN</a>
 
+Associates a previously provisioned software Package as being installed on a given VIN
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - An ADD-PACKAGE command is sent from Web Server to External Resolver with a Package and a VIN
+       * E2 - The provided VIN is retrieved from External Resolver Database
+       * E3 - The provided Package is retrieved from External Resolver Database
+       * E4 - The Package is marked as installed on the VIN in External Resolver Database
+       * E5 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - VIN does not exist - an error code is sent back to Web Server. Triggered at E2 if VIN does not exist.
+       * X2 - Package does not exist - an error code is sent back to Web Server. Triggered at E3 if Package does not exist.
+
+   - Postconditions
+
+       * The association is registered in the External Resolver, and searchable with [PACKAGE-SEARCH-BY-VIN](#PACKAGE-SEARCH-BY-VIN)
+
 ### <a name="VIN-DELETE-PACKAGE">[VIN-DELETE-PACKAGE](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-DELETE-PACKAGE) Remove a Package from a VIN</a>
+
+Removes an existing reference for a software package as being install on a VIN
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A DELETE-PACKAGE command is sent from Web Server to External Resolver with a Package and a VIN
+       * E2 - The reference to the Package being installed on the VIN is removed
+       * E3 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - The Package is not registered as installed on the VIN - an error code is sent back to Web Server. Triggered at E2.
+
+   - Postconditions
+
+       * None
 
 ### <a name="COMP-SEARCH">[COMP-SEARCH](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#COMP-SEARCH) Search for a Component</a>
 
+Search for one or more components based on a regexp search pattern
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A SEARCH-COMPONENT command is sent from Web Server to External Resolver with a POSIX-style regular expression for the part numbers of interest
+       * E2 - The External Resolver Database is searched for all Components matching the part number regular expression
+       * E3 - The part numbers of all matching Components are returned
+
+   - Exceptions
+
+       * None
+
+   - Postconditions
+
+       * None
+
+
 ### <a name="VIN-SEARCH-BY-COMP">[VIN-SEARCH-BY-COMP](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#VIN-SEARCH-BY-COMP) Find VINs by Component</a>
+
+Find and return all VINs that have been associated with a specific Component
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A SEARCH-COMPONENT command is sent from Web Server to External Resolver with specific Component ID (part number) of interest
+       * E2 - The Component is retrieved from the External Resolver Database
+       * E3 - All VINs associated with the Component ID (part number) are retrieved from the External Resolver Database
+       * E4 - The retrieved VINs are returned by External Resolver to Web Server
+
+   - Exceptions
+
+       * X1 - Component does not exist - an error code is sent back to Web Server. Triggered at E2 if Component ID is not found.
+
+   - Postconditions
+
+       * None
 
 ### <a name="COMP-SEARCH-BY-VIN">[COMP-SEARCH-BY-VIN](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#COMP-SEARCH-BY-VIN) Find Components associated with a VIN</a>
 
+Find and return part numbers of all Components installed on a specific VIN
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A SEARCH-COMPONENT command is sent from Web Server to External Resolver with specific VIN (not regexp) of interest
+       * E2 - The VIN is retrieved from the External Resolver Database
+       * E3 - All Components associated with the VIN are retrieved from the External Resolver Database
+       * E4 - The retrieved Components are returned by External Resolver to Web Server
+
+   - Exceptions
+
+       * X1 - VIN does not exist - an error code is sent back to Web Server. Triggered at E2 if VIN is not found.
+
+   - Postconditions
+
+       * None
+
 ### <a name="PACKAGE-ADD-DEPENDENCY">[PACKAGE-ADD-DEPENDENCY](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PACKAGE-ADD-DEPENDENCY) Create Dependency between Packages</a>
+
+Specifies that a software Package needs another software Package in order to function properly when installed on a Component.
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * Both references software Packages have been added with PACKAGE_ADD
+
+   - Steps
+
+       * E1 - An ADD-PACKAGE-DEPENDENCY command is sent from Web Server to External Resolver with the Package ID that has a dependency and the Package ID that is depended upon.
+       * E2 - The Package for the dependent Package ID is retrieved from the External Resolver Database.
+       * E3 - The Package for the depended Package ID is retrieved from the External Resolver Database.
+       * E4 - The unidirectional Dependency between the two Packages is stored in the External Resolver Database.
+       * E5 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - Dependent Package ID does not exist. Triggered by E2
+       * X2 - Depended Package ID does not exist. Triggered by E3
 
 ### <a name="PACKAGE-GET-DEPENDENCIES">[PACKAGE-GET-DEPENDENCIES](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PACKAGE-GET-DEPENDENCIES) Get Dependencies for a Package</a>
 
+Retrieves the IDs of all Packages that the provided Package needs in order to operate on a Component. Recursive Dependencies are an option.
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * None
+
+   - Steps
+
+       * E1 - A GET-PACKAGE-DEPENDENCIES command is sent from Web Server to External Resolver with a software Package ID and an optional recursive resolve flag.
+       * E2 - The Package is retrieved from the External Resolver Database.
+       * E3 - The Package Dependencies are retrieved from the External Resolver Database.
+       * E4 - If the recursive resolve flag is set, E3 is executed for each located Dependency, resulting in a complete Dependency Graph including all Packages needed to run the provided Package ID on a Component.
+       * E5 - All retrieved Dependencies are returned, where each Dependency contains the Package ID of the depended-upon Package and the ID of the Package that is dependent on it.
+
+            Dependency for A1 is { A1, { B1, B2 { C1, { D1, D2 } } } }
+            Returns:
+              D1 -> C1
+              D2 -> C2
+              C1 -> B2
+              B2 -> A1
+              B1 -> A1
+
+   - Exceptions
+
+       * X1 - Package does not exist. Triggered by E2
+
 ### <a name="PACKAGE-DEL-DEPENDENCY">[PACKAGE-DEL-DEPENDENCY](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PACKAGE-DEL-DEPENDENCY) Remove Dependency between Packages</a>
+
+Deletes a dependency between two software packages previously added with [PACKAGE-ADD-DEPENDENCY](#PACKAGE-ADD-DEPENDENCY).
+
+   - Actors
+
+       * Web Server
+       * External Resolver 
+
+   - Preconditions
+
+       * A Dependency has previously been set up by PACKAGE-ADD-DEPENDENCY
+
+   - Steps
+
+       * E1 - A DELETE-PACKAGE-DEPENDENCY command is sent from Web Server to External Resolver with the IDs of the dependent and depended-upon Packages 
+       * E2 - Dependent Package is retrieved from External Resolver Database
+       * E3 - Depended-upon Package is retrieved from External Resolver Database
+       * E4 - External Resolver Database is searched for the matching unidircetional Dependency
+       * E5 - The unidirectional dependency is deleted from the External Resolver Database
+       * E6 - A success code is sent back to Web Server
+
+   - Exceptions
+
+       * X1 - Dependent Package does not exist. Triggered by E2
+       * X2 - Depended-upon Package does not exist. Triggered by E3
+       * X3 - Dependency relation could not be found. Triggered by E4
 
 ### <a name="PACKAGE-SEARCH-BY-VIN">[PACKAGE-SEARCH-BY-VIN](https://github.com/advancedtelematic/sota-server/wiki/Use-Cases#PACKAGE-SEARCH-BY-VIN) Find VINs by Package</a>
 
