@@ -1,92 +1,92 @@
 # Potential Security Threats
 
-| ID          | Label                                                 | STRIDE Attribute       | Assets                                                                         | Interactions                               | Attack potential vector                 | Attack potential rating | Damage potential vector | Damage potential rating | Risk | Diagram                               |
-|-------------|-------------------------------------------------------|------------------------|--------------------------------------------------------------------------------|--------------------------------------------|-----------------------------------------|-------------------------|-------------------------|-------------------------|------|---------------------------------------|
-| +++         | +++++++++++++++++++++++                               |                        | +++++++++++++++++++                                                            | +++++++++++++++++++++++++++++              | +++++++++++++++++++++++++++++++         | +++++                   | ++++++++++++++++++      | +++++                   | +++  | +++++++++++++++++++++++++++++++++++++ |
+| ID                                | Label                                                 | STRIDE Attribute       | Assets                                                                         | Interactions                               | Attack potential vector                 | Attack potential rating | Damage potential vector | Damage potential rating | Risk | Diagram                               |
+|-----------------------------------|-------------------------------------------------------|------------------------|--------------------------------------------------------------------------------|--------------------------------------------|-----------------------------------------|-------------------------|-------------------------|-------------------------|------|---------------------------------------|
+| +++                               | +++++++++++++++++++++++                               |                        | +++++++++++++++++++                                                            | +++++++++++++++++++++++++++++              | +++++++++++++++++++++++++++++++         | +++++                   | ++++++++++++++++++      | +++++                   | +++  | +++++++++++++++++++++++++++++++++++++ |
 | <a name="t01_row">[T01](#t01)</a> | Spoofing of Admin UI                                  | Spoofing               | Client credentials                                                             | Anyone -&gt; Web API                       | exp:pro acc:unl tim:day equ:std kno:pub | 4                       | fin:xxx ope:xxx saf:xxx | 0                       | 0    | Level 0 - Context Diagram             |
-| [T02](#t02) | Node sniffing                                         | Information Disclosure | Client credentials                                                             | Anyone -&gt; Web API                       | exp:exp acc:unl tim:wee equ:std kno:pub | 11                      | fin:xxx ope:xxx saf:xxx | 0                       | 0    | Level 0 - Context Diagram             |
-| [T03](#t03) | Invalid package configuration injection               | Tampering              | Vehicle installed software state                                               | Admin UI -&gt; Web API                     |                                         | 0                       |                         | 0                       | 0    | Level 0 - Context Diagram             |
-| [T04](#t04) | Repudiation of vehicle SW configuration               | Repudiation            | Vehicle installed software state                                               | Admin UI -&gt; Web API                     |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T05](#t05) | Denial of Service attack                              | Denial of service      | Quality of Service                                                             | Anyone -&gt; Web API                       |                                         | 0                       |                         | 0                       | 0    | Level 0 - Context Diagram             |
-| [T06](#t06) | Brute force password cracking                         | Elevation of Privilege | Acces to vehicle data, vehicle installed software state                        | Admin UI -&gt; Web API                     |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T07](#t07) | Spoofing of External Resolver                         | Spoofing               | Vehicle installed software state                                               | External Resolver -&gt; SOTA Server        |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T08](#t08) | Tampering of package dependencies                     | Tampering              | Vehicle installed software state, vehicle software security                    | External Resolver -&gt; SOTA Server        |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T09](#t09) | Information leak of installed packages per VIN        | Information Disclosure | Vehicle installed software state                                               | External Resolver -&gt; SOTA Server        |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T10](#t10) | RVI node spoofing                                     | Spoofing               | Information on vehicle software state                                          | SOTA Server -&gt; RVI Node                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T11](#t11) | Retrieving false package installation results         | Tampering              | Package information, software configuration per VIN                            | RVI Node -&gt; SOTA Server                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T12](#t12) | Denying the installation of a software package        | Repudiation            | Vehicle software security                                                      | RVI Node -&gt; SOTA Server                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T13](#t13) | RVI node sniffing                                     | Information Disclosure | Vehicle installed software state                                               | SOTA Server -&gt; RVI Node                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T14](#t14) | Denial of Service attack                              | Denial of service      | Service Availability                                                           | Anyone -&gt; RVI Node                      |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T15](#t15) | Logistics & Provisioning API Spoofing                 | Spoofing               | Vehicle software security                                                      | Logistics & Provisioning -&gt; SOTA Server |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T16](#t16) | Associating a part number with a malicious package    | Tampering              | Vehicle software security                                                      | Logistics & Provisioning -&gt; SOTA Server |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T17](#t17) | VIN, part number, configurations compromise           | Information Disclosure | Corporate data, vehicle software configuration, vehicle software security.     | Logistics & Provisioning -&gt; SOTA Server |                                         |                         |                         |                         | 0    |                                       |
-| [T18](#t18) | Charging & Billing API Spoofing                       | Spoofing               | Financial loss                                                                 | Charging & Billing -&gt; SOTA Server       |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T19](#t19) | Associating an update with the wrong cost             | Tampering              | Financial loss                                                                 | Charging & Billing -&gt; SOTA Server       |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T20](#t20) | VIN, configurations, financial information compromise | Information Disclosure | Financial loss                                                                 | Charging & Billing -&gt; SOTA Server       |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
-| [T21](#t21) | Spoofing SOTA Core Server                             | Spoofing               | User data, VINs, Package information, Vehicle configurations                   | SOTA Core Server -&gt; MariaDB             |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T22](#t22) | Persistence of false data                             | Tampering              | User data, VINs, Package information, Vehicle configurations                   | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T23](#t23) | Compromise of sensitive data                          | Information Disclosure | User data, VINs, Package information, Vehicle configurations                   | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T24](#t24) | Denial of Service attack                              | Denial of service      | Service Availability                                                           | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T25](#t25) | Getting admin rights                                  | Elevation of Privilege | User data, VINs, Package information, Vehicle configurations, data store state | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T26](#t26) | Spoofing Internal Resolver                            | Spoofing               | User data, VINs, Package information, Vehicle configurations                   | Internal Resolver -&gt; MariaDB            |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T27](#t27) | In-vehicle process spoofing                           | Spoofing               | VINs, Package information                                                      | Anyone -&gt; SOTA Client                   |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T28](#t28) | SOTA Client sniffing                                  | Tampering              | VINs, Package information                                                      | In vehicle process -&gt; SOTA Client       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
-| [T29](#t29) | Denial of Service attack                              | Denial of service      | Service Availability                                                           | Anyone -&gt; SOTA Client                   |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t02_row">[T02](#t02)</a> | Node sniffing                                         | Information Disclosure | Client credentials                                                             | Anyone -&gt; Web API                       | exp:exp acc:unl tim:wee equ:std kno:pub | 11                      | fin:xxx ope:xxx saf:xxx | 0                       | 0    | Level 0 - Context Diagram             |
+| <a name="t03_row">[T03](#t03)</a> | Invalid package configuration injection               | Tampering              | Vehicle installed software state                                               | Admin UI -&gt; Web API                     |                                         | 0                       |                         | 0                       | 0    | Level 0 - Context Diagram             |
+| <a name="t04_row">[T04](#t04)</a> | Repudiation of vehicle SW configuration               | Repudiation            | Vehicle installed software state                                               | Admin UI -&gt; Web API                     |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t05_row">[T05](#t05)</a> | Denial of Service attack                              | Denial of service      | Quality of Service                                                             | Anyone -&gt; Web API                       |                                         | 0                       |                         | 0                       | 0    | Level 0 - Context Diagram             |
+| <a name="t06_row">[T06](#t06)</a> | Brute force password cracking                         | Elevation of Privilege | Acces to vehicle data, vehicle installed software state                        | Admin UI -&gt; Web API                     |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t07_row">[T07](#t07)</a> | Spoofing of External Resolver                         | Spoofing               | Vehicle installed software state                                               | External Resolver -&gt; SOTA Server        |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t08_row">[T08](#t08)</a> | Tampering of package dependencies                     | Tampering              | Vehicle installed software state, vehicle software security                    | External Resolver -&gt; SOTA Server        |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t09_row">[T09](#t09)</a> | Information leak of installed packages per VIN        | Information Disclosure | Vehicle installed software state                                               | External Resolver -&gt; SOTA Server        |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t10_row">[T10](#t10)</a> | RVI node spoofing                                     | Spoofing               | Information on vehicle software state                                          | SOTA Server -&gt; RVI Node                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t11_row">[T11](#t11)</a> | Retrieving false package installation results         | Tampering              | Package information, software configuration per VIN                            | RVI Node -&gt; SOTA Server                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t12_row">[T12](#t12)</a> | Denying the installation of a software package        | Repudiation            | Vehicle software security                                                      | RVI Node -&gt; SOTA Server                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t13_row">[T13](#t13)</a> | RVI node sniffing                                     | Information Disclosure | Vehicle installed software state                                               | SOTA Server -&gt; RVI Node                 |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t14_row">[T14](#t14)</a> | Denial of Service attack                              | Denial of service      | Service Availability                                                           | Anyone -&gt; RVI Node                      |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t15_row">[T15](#t15)</a> | Logistics & Provisioning API Spoofing                 | Spoofing               | Vehicle software security                                                      | Logistics & Provisioning -&gt; SOTA Server |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t16_row">[T16](#t16)</a> | Associating a part number with a malicious package    | Tampering              | Vehicle software security                                                      | Logistics & Provisioning -&gt; SOTA Server |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t17_row">[T17](#t17)</a> | VIN, part number, configurations compromise           | Information Disclosure | Corporate data, vehicle software configuration, vehicle software security.     | Logistics & Provisioning -&gt; SOTA Server |                                         |                         |                         |                         | 0    |                                       |
+| <a name="t18_row">[T18](#t18)</a> | Charging & Billing API Spoofing                       | Spoofing               | Financial loss                                                                 | Charging & Billing -&gt; SOTA Server       |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t19_row">[T19](#t19)</a> | Associating an update with the wrong cost             | Tampering              | Financial loss                                                                 | Charging & Billing -&gt; SOTA Server       |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t20_row">[T20](#t20)</a> | VIN, configurations, financial information compromise | Information Disclosure | Financial loss                                                                 | Charging & Billing -&gt; SOTA Server       |                                         |                         |                         |                         | 0    | Level 0 - Context Diagram             |
+| <a name="t21_row">[T21](#t21)</a> | Spoofing SOTA Core Server                             | Spoofing               | User data, VINs, Package information, Vehicle configurations                   | SOTA Core Server -&gt; MariaDB             |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t22_row">[T22](#t22)</a> | Persistence of false data                             | Tampering              | User data, VINs, Package information, Vehicle configurations                   | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t23_row">[T23](#t23)</a> | Compromise of sensitive data                          | Information Disclosure | User data, VINs, Package information, Vehicle configurations                   | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t24_row">[T24](#t24)</a> | Denial of Service attack                              | Denial of service      | Service Availability                                                           | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t25_row">[T25](#t25)</a> | Getting admin rights                                  | Elevation of Privilege | User data, VINs, Package information, Vehicle configurations, data store state | Anyone -&gt; MariaDB                       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t26_row">[T26](#t26)</a> | Spoofing Internal Resolver                            | Spoofing               | User data, VINs, Package information, Vehicle configurations                   | Internal Resolver -&gt; MariaDB            |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t27_row">[T27](#t27)</a> | In-vehicle process spoofing                           | Spoofing               | VINs, Package information                                                      | Anyone -&gt; SOTA Client                   |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t28_row">[T28](#t28)</a> | SOTA Client sniffing                                  | Tampering              | VINs, Package information                                                      | In vehicle process -&gt; SOTA Client       |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
+| <a name="t29_row">[T29](#t29)</a> | Denial of Service attack                              | Denial of service      | Service Availability                                                           | Anyone -&gt; SOTA Client                   |                                         |                         |                         |                         | 0    | Level 1 - SOTA Server Context Diagram |
 
 ## [T01](#t01_row)
 
-## [T02](#t02)
+## [T02](#t02_row)
 
-## [T03](#t03)
+## [T03](#t03_row)
 
-## [T04](#t04)
+## [T04](#t04_row)
 
-## [T05](#t05)
+## [T05](#t05_row)
 
-## [T06](#t06)
+## [T06](#t06_row)
 
-## [T07](#t07)
+## [T07](#t07_row)
 
-## [T08](#t08)
+## [T08](#t08_row)
 
-## [T09](#t09)
+## [T09](#t09_row)
 
-## [T10](#t10)
+## [T10](#t10_row)
 
-## [T11](#t11)
+## [T11](#t11_row)
 
-## [T12](#t12)
+## [T12](#t12_row)
 
-## [T13](#t13)
+## [T13](#t13_row)
 
-## [T14](#t14)
+## [T14](#t14_row)
 
-## [T15](#t15)
+## [T15](#t15_row)
 
-## [T16](#t16)
+## [T16](#t16_row)
 
-## [T17](#t17)
+## [T17](#t17_row)
 
-## [T18](#t18)
+## [T18](#t18_row)
 
-## [T19](#t19)
+## [T19](#t19_row)
 
-## [T20](#t20)
+## [T20](#t20_row)
 
-## [T21](#t21)
+## [T21](#t21_row)
 
-## [T22](#t22)
+## [T22](#t22_row)
 
-## [T23](#t23)
+## [T23](#t23_row)
 
-## [T24](#t24)
+## [T24](#t24_row)
 
-## [T25](#t25)
+## [T25](#t25_row)
 
-## [T26](#t26)
+## [T26](#t26_row)
 
-## [T27](#t27)
+## [T27](#t27_row)
 
-## [T28](#t28)
+## [T28](#t28_row)
 
-## [T29](#t29)
+## [T29](#t29_row)
