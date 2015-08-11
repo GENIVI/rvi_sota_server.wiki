@@ -5,10 +5,20 @@
     - [B1-WL-2](#b1-wl-2) Web Server sends Javascript scripts linked in index.html to Web Browser.
     - [B1-WL-3](#b1-wl-3) Web Server sends CSS stylesheets linked in index.html to Web Browser.
     - [B1-WL-4](#b1-wl-4) Web Browser sends new VIN to Web Server.
-    - [WL-9](#wl-9) Web Browser sends new campaign to Web Server.
-    - [WL-15](#wl-15) Web Browser sends new filter data to Web Server.
-    - [WL-18](#wl-18) Web Browser sends filter-to-package association to Web Server.
-    - [WL-21](#wl-21) Web Browser sends Queue Package Request to Web Server
+    - [B1-WL-5](#b1-wl-5) Web Browser sends new campaign to Web Server.
+    - [B1-WL-6](#b1-wl-6) Web Browser sends new filter data to Web Server.
+    - [B1-WL-7](#b1-wl-7) Web Browser sends filter-to-package association to Web Server.
+    - [B1-WL-8](#b1-wl-8) Web Browser sends Queue Package Request to Web Server
+    - [B1-WL-9](#b1-wl-9) Web Server sends login page and assets to Web Browser
+    - [B1-WL-10](#b1-wl-10) Web Browser sends login credentials to Web Server
+    - [B1-WL-11](#b1-wl-11) Web Server sends session cookie to Web Browser
+    - [B1-WL-12](#b1-wl-12) Web Browser sends session cookie to Web Server
+    - [B1-WL-13](#b1-wl-13) Web Server sends redirect to login page for unauthenticated user
+    - [B1-WL-14](#b1-wl-14) Web Server sends redirect back to original request page for logged-in user
+    - [B1-WL-15](#b1-wl-15) Web Browser sends request for Admin GUI resource to Web Server, submitting session cookie
+    - [B1-WL-16](#b1-wl-16) Web Server sends Admin GUI resource HTML and associated assets to Web Browser
+    - [B1-WL-17](#b1-wl-17) Web Server sends redirect to login page for unauthenticated user
+
 
 2. [B2](#b-2) Web Server - SOTA Core
     - [WL-5](#wl-5) Web Server sends new package data to SOTA Core
@@ -48,17 +58,22 @@
     - [WL-41](#wl-41) SOTA Core sends lowest numbered data block to RVI Node Server
     - [WL-41](#wl-41) SOTA Core sends lowest numbered data block to RVI Node Server
     - [WL-45](#wl-45) SOTA Core sends "Finalise Download" notification to RVI Node Server
+    - [WL-51](#wl-51) RVI Node Server sends Install Report to SOTA Core
 
 7. [B8](#b-8) RVI Node Server - RVI Node Client
     - [WL-30](#wl-30) RVI Node Server sends "Software Update Available" notification to RVI Node Client
     - [WL-38](#wl-38) RVI Node Server sends "Start Download" notification to RVI Node Client
     - [WL-42](#wl-42) RVI Node Server sends lowest numbered data block to RVI Node Client
+    - [WL-46](#wl-46) RVI Node Server sends "Finalise Download" notification to RVI Node Client
+    - [WL-50](#wl-50) RVI Node Client sends Install Report to RVI Node Server
 
 8. [B9](#b-9) RVI Node Client- SOTA Client
     - [WL-31](#wl-31) RVI Node Client sends "Software Update Available" notification to SOTA Client
     - [WL-35](#wl-35) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server
     - [WL-39](#wl-39) RVI Node Client sends "Start Download" notification to SOTA Client
     - [WL-43](#wl-43) RVI Node Client sends lowest numbered data block to SOTA Client
+    - [WL-47](#wl-47) RVI Node Client sends "Finalise Download" notification to SOTA Client
+    - [WL-49](#wl-49) SOTA Client sends Install Report to RVI Node Client
 
 9. [B10](#b-10) SOTA Client - Software Loading Manager
     - [WL-32](#wl-32) SOTA Client sends "Software Update Available" notification to Software Loading Manager
@@ -66,29 +81,12 @@
     - [WL-34](#wl-34) SOTA Client sends "Initiate Software Download" notification to RVI Node Client
     - [WL-40](#wl-40) SOTA Client sends "Start Download" notification to Software Loading Manager
     - [WL-44](#wl-44) SOTA Client sends lowest numbered data block to Software Loading Manager
+    - [WL-48](#wl-48) Software Loading Manager sends Install Report to SOTA Client
 
 10. [B11](#b-11) Charging & Billing API - SOTA Core
 
 11. [B12](#b-12) Logistics & Provisioning API - SOTA Core
 
-
-    - [WL-46](#wl-46) RVI Node Server sends "Finalise Download" notification to RVI Node Client
-    - [WL-47](#wl-47) RVI Node Client sends "Finalise Download" notification to SOTA Client
-    - [WL-48](#wl-48) Software Loading Manager sends Install Report to SOTA Client
-    - [WL-49](#wl-49) SOTA Client sends Install Report to RVI Node Client
-    - [WL-50](#wl-50) RVI Node Client sends Install Report to RVI Node Server
-    - [WL-51](#wl-51) RVI Node Server sends Install Report to SOTA Core
-1. [SOTA-46](#sota-46) Log in to Admin GUI
-    - [WL-52](#wl-52) Web Server sends login page and assets to Web Browser
-    - [WL-53](#wl-53) Web Browser sends login credentials to Web Server
-    - [WL-54](#wl-54) Web Server sends session cookie to Web Browser
-    - [WL-55](#wl-55) Web Browser sends session cookie to Web Server
-    - [WL-56](#wl-56) Web Server sends redirect to login page for unauthenticated user
-    - [WL-57](#wl-57) Web Server sends redirect back to original request page for logged-in user
-1. [SOTA-47](#sota-47) Navigate Admin GUI
-    - [WL-58](#wl-58) Web Browser sends request for Admin GUI resource to Web Server, submitting session cookie
-    - [WL-59](#wl-59) Web Server sends Admin GUI resource HTML and associated assets to Web Browser
-    - [WL-56](#wl-56) Web Server sends redirect to login page for unauthenticated user
 
 
 ## <a name="sota-1">[SOTA-1](https://advancedtelematic.atlassian.net/browse/SOTA-1) Add VIN and Package</a>
