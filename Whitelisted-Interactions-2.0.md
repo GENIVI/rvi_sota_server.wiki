@@ -20,6 +20,7 @@
     - [WL-B1-17](#WL-B1-17) Web Server sends a redirection to the login page for unauthenticated users.
     - [WL-B1-18](#WL-B1-18) Web Browser sends a List Queue Package Request to Web Server.
     - [WL-B1-19](#WL-B1-19) Web Browser sends a GET Queued Request to Web Server.
+    - [WL-B1-20](#WL-B1-20) Web Browser sends Search VINs Request to Web Server.
 
 
 2. [B2](#b-2) Web Server - SOTA Core
@@ -29,7 +30,7 @@
     - [WL-B2-4](#WL-B2-4) Web Server sends Queue Package Request to SOTA Core.
     - [WL-B2-5](#WL-B2-5) Web Server sends List Queue Package Request to SOTA Core.
     - [WL-B2-6](#WL-B2-6) Web Server sends a GET Queued Request to SOTA Core.
-
+    - [WL-B2-7](#WL-B2-7) Web Browser sends Search VINs Request to Web Server.
 
 3. [B3](#b-3) Web Server - External Resolver
     - [WL-B3-1](#WL-B3-1) Web Server sends new package data to External Resolver.
@@ -43,6 +44,7 @@
     - [WL-B4-2](#WL-B4-2) SOTA Core persists new package data to SOTA Core Database.
     - [WL-B4-3](#WL-B4-3) SOTA Core looks-up Package ID in SOTA Core Database.
     - [WL-B4-4](#WL-B4-4) SOTA Core looks-up Updates in SOTA Core Database.
+    - [WL-B4-5](#WL-B4-5) SOTA Core looks-up VINs in SOTA Core Database.
 
 
 4. [B5](#b-5) SOTA Core - External Resolver
@@ -211,6 +213,13 @@ The Web Browser can send a get Queued Package Request to the Web Server using JS
    * Upon the Web Browser's request, the Web Server can start a get Queued Package Request process and if there are no pending update requests, it will respond with an empty list in the response body and a 200 status code.
    * Upon the Web Browser's request, the Web Server can start a List Queue Package Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
+### <a name="WL-B1-20">[WL-B1-20](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-20) Web Browser sends Search VINs Request to Web Server</a>
+
+The Web Browser can send a Search VINs Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if a request is processed without errors, it will respond with a list of VINs matching the search criteria in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if there are no VINs matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
 ## <a name="b-2">[B-2](#) Web Server - SOTA Core</a>
 
@@ -258,6 +267,14 @@ The Web Server can send a get Queued Package Request to the SOTA Core using JSON
    * Upon the Web Server's request, the SOTA Core can start a get Queued Package Request process and if a request is processed without errors, it will respond with a list of queued update requests in the response body and a 200 status code.
    * Upon the Web Server's request, the SOTA Core can start a get Queued Package Request process and if there are no pending update requests, it will respond with an empty list of queued update requests in the response body and a 200 status code.
    * Upon the Web Server's request, the SOTA Core can start a get Queued Package Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+### <a name="WL-B2-6">[WL-B2-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-6) Web Server sends Search VINs Request to SOTA Core</a>
+
+The Web Server can send a Search VINs Request to the SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, SOTA Core can start a Search VINs Request process and if a request is processed without errors, it will respond with a list of VINs matching the search criteria in the response body and a 200 status code.
+   * Upon the Web Server's request, SOTA Core can start a Search VINs Request process and if there are no VINs matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
+   * Upon the Web Server's request, SOTA Core can start a Search VINs Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
 
 ## <a name="b-3">[B-3](#) Web Server - External Resolver</a>
@@ -327,6 +344,14 @@ SOTA Core can perform a lookup operation for an Update in the SOTAServer databas
 
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Update ID and if an entry is found, it will respond with the Package's data.
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Update ID and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="WL-B4-5">[WL-B4-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B4-5) SOTA Core looks-up VINs in SOTA Core Database</a>
+
+SOTA Core can perform a lookup operation for VINs matching the given criteria in the SOTAServer database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given search criteria and if an entry is found, it will respond with the VINs' data.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given search criteria and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
 
