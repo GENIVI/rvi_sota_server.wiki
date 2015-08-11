@@ -23,14 +23,14 @@
 2. [B2](#b-2) Web Server - SOTA Core
     - [B2-WL-1](#b2-wl-1) Web Server sends new package data to SOTA Core.
     - [B2-WL-2](#b2-wl-2) Web Server sends new VIN to SOTA Core.
-    - [B2-WL-3](#b2-wl-3) Web Server sends new campaign to SOTA Core.
+    - [B2-WL-3](#b2-wl-3) Web Server sends new campaign data to SOTA Core.
     - [B2-WL-4](#b2-wl-4) Web Server sends Queue Package Request to SOTA Core.
 
 
 3. [B3](#b-3) Web Server - External Resolver
-    - [B3-WL-1](#b2-wl-1) Web Server sends new package data to External Resolver.
-    - [B3-WL-2](#b2-wl-2) Web Server sends new VIN to External Resolver.
-    - [B3-WL-3](#b2-wl-3) Web Server sends filter-to-package association to External Resolver.
+    - [B3-WL-1](#b3-wl-1) Web Server sends new package data to External Resolver.
+    - [B3-WL-2](#b3-wl-2) Web Server sends new VIN to External Resolver.
+    - [B3-WL-3](#b3-wl-3) Web Server sends filter-to-package association to External Resolver.
 
 
 3. [B4](#b-3) SOTA Core - SOTA Core Database
@@ -93,7 +93,7 @@
 
 
 
-## <a name="b-1">[B-1](https://advancedtelematic.atlassian.net/browse/B-1) Web Browser - Web Server</a>
+## <a name="b-1">[B-1](#) Web Browser - Web Server</a>
 
 ### <a name="b1-wl-1">[B1-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-1) Web Server sends index.html page to Web Browser</a>
 
@@ -129,14 +129,6 @@ The Web Browser can send new a Campaign (Package ID, Priority, Start Time, End T
 
    * Upon the Web Browsers's request, the Web Server can look for the Package ID lookup process and if the Package exists, it will respond with a 'Campaign created' message in the response body and a 200 status code.
    * Upon the Web Browsers's request, the Web Server can lookup for the Package ID, and if the Package does not exist, it will respond with a 'Unknown Package ID' message in the response body and a 404 status code.
-
-
-### <a name="b1-wl-5">[B1-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-5) Web Server sends new package data to SOTA Core</a>
-
-The Web Server can send the new package data to the SOTA Core using JSON over HTTP on port 80.
-
-   * Upon the Web Server's request, SOTA Core can start a new Package insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
-   * Upon the Web Server's request, SOTA Core can start a new Package insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
 
 ### <a name="b1-wl-6">[B1-WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-6) Web Browser sends new filter data to Web Server</a>
 
@@ -200,28 +192,50 @@ The Web Browser can send a Queue Package Request [Package ID, Priority, Date/Tim
    * In response to unauthenticated HTTPS (port 443) requests from Web Browser, Web Server may send an HTTPS 301 response to direct Web Browser to login page
 
 
+## <a name="b-2">[B-2](#) Web Browser - Web Server</a>
 
+### <a name="b2-wl-1">[B2-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b2-wl-1) Web Server sends new package data to SOTA Core</a>
 
+The Web Server can send the new package data to the SOTA Core using JSON over HTTP on port 80.
 
+   * Upon the Web Server's request, SOTA Core can start a new Package insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
+   * Upon the Web Server's request, SOTA Core can start a new Package insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
 
-
-
-
-
-
-
-
-
-
-
-
-
-### <a name="wl-6">[WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-6) Web Server sends new VIN to SOTA Core</a>
+### <a name="b2-wl-2">[B2-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b2-wl-2) Web Server sends new VIN to SOTA Core</a>
 
 The Web Server can send the VINs data to the SOTA Core using JSON over HTTP on port 80.
 
    * Upon the Web Server's request, SOTA Core can start a new VIN insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
    * Upon the Web Server's request, SOTA Core can start a new VIN insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
+
+### <a name="b2-wl-3">[B2-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b2-wl-3) Web Server sends new campaign data to SOTA Core</a>
+
+The Web Server can send new a Campaign (Package ID, Priority, Start Time, End Time) to SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, SOTA Core can look for the Package ID lookup process and if the Package exists, it will respond with a 'Campaign created' message in the response body and a 200 status code.
+   * Upon the Web Server's request, SOTA Core can lookup for the Package ID, and if the Package does not exist, it will respond with a 'Unknown Package ID' message in the response body and a 404 status code.
+
+### <a name="b2-wl-4">[B2-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b2-wl-4) Web Server sends Queue Package Request to SOTA Core</a>
+
+The Web Server can send a Queue Package Request [Package ID, Priority, Date/Time Interval] to the SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, Core can start a Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
+   * Upon the Web Server's request, Core can start a Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
+   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+## <a name="b-3">[B-3](#) Web Browser - Web Server</a>
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### <a name="wl-7">[WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-7) Web Server sends new package data to External Resolver</a>
 
@@ -236,14 +250,6 @@ The Web Server can send new VINs to the External Resolver using JSON over HTTP o
 
    * Upon the Web Server's request, the External Resolver can start a new VIN insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
    * Upon the Web Server's request, the External Resolver can start a new VIN insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
-
-
-### <a name="wl-10">[WL-10](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-10) Web Server sends new campaign data to SOTA Core</a>
-
-The Web Server can send new a Campaign (Package ID, Priority, Start Time, End Time) to SOTA Core using JSON over HTTP on port 80.
-
-   * Upon the Web Server's request, SOTA Core can look for the Package ID lookup process and if the Package exists, it will respond with a 'Campaign created' message in the response body and a 200 status code.
-   * Upon the Web Server's request, SOTA Core can lookup for the Package ID, and if the Package does not exist, it will respond with a 'Unknown Package ID' message in the response body and a 404 status code.
 
 
 ### <a name="wl-11">[WL-11](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-11) External Resolver persists new VIN to External Resolver Database</a>
@@ -320,14 +326,6 @@ The External Resolver can persist a new Filter/Package association to the Extern
 
 ## <a name="sota-3">[SOTA-3](https://advancedtelematic.atlassian.net/browse/SOTA-3) Initiate software update</a>
 
-
-### <a name="wl-22">[WL-22](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-22) Web Server sends Queue Package Request to Core</a>
-
-The Web Server can send a Queue Package Request [Package ID, Priority, Date/Time Interval] to the SOTA Core using JSON over HTTP on port 80.
-
-   * Upon the Web Server's request, Core can start a Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
-   * Upon the Web Server's request, Core can start a Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
-   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
 ### <a name="wl-23">[WL-23](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-23) Core looks-up Package ID in Core Database</a>
 
