@@ -404,7 +404,7 @@ SOTA Core can send a "Finalize Download" notification to RVI Node Server using J
    * Upon SOTA Core's request, RVI Node Server can confirm the completion of download process and if data blocks are missing, it will respond with 'Incomplete Download' in the response body and a 400 status code.
    * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
 
-### <a name="b7-wl-7">[B7-WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-7) SOTA Client sends Install Report to RVI Node Client</a>
+### <a name="b7-wl-7">[B7-WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-7) SOTA Core sends Install Report to RVI Node Client</a>
 
 SOTA Client can send an Install Report to RVI Node Client the  using JSON on port 80 over HTTP.
 
@@ -438,56 +438,18 @@ RVI Node Client can send an Install Report to the RVI Node Server.
 
 ## <a name="b-9">[B-9](#) RVI Node Client- SOTA Client</a>
 
-
-
-
-
-
-
-
-
-
-
-
-## <a name="sota-4">[SOTA-4](https://advancedtelematic.atlassian.net/browse/SOTA-4) Accept and receive software updates</a>
-
-
-### <a name="wl-31">[WL-31](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-31) RVI Node Client sends "Software Update Available" notification to SOTA Client</a>
+### <a name="b9-wl-1">[B9-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b9-wl-1) RVI Node Client sends "Software Update Available" notification to SOTA Client</a>
 
 RVI Node Client can send "Software Update Available" notifications [Package ID, Size, Download Index, Description] to SOTA Client the  using JSON on port 80 over HTTP.
 
    * Upon the RVI Node Clients's request, the SOTA Client can start the software update process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
    * Upon the RVI Node Client's request, the SOTA Client can start the software update process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server X times to resume the update.
 
-### <a name="wl-32">[WL-32](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-32) SOTA Client sends "Software Update Available" notification to Software Loading Manager</a>
+### <a name="b9-wl-2">[B9-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b9-wl-2) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server</a>
 
-SOTA Client can send "Software Update Available" notifications [Package ID, Size, Download Index, Description] to Software Loading Manager using JSON on port 80 over HTTP.
+The RVI Node Client can send "Initiate Software Download" notification to RVI Node Server.
 
-   * Upon SOTA Clients's request, Software Loading Manager can start the software update process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
-   * Upon the SOTA Clients's request, Software Loading Manager can start the software update process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server X times to resume the update.
-
-## <a name="sota-5">[SOTA-5](https://advancedtelematic.atlassian.net/browse/SOTA-5) Accept and receive software updates</a>
-
-### <a name="wl-33">[WL-33](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-33) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client</a>
-
-Software Loading Manager can send a "Initiate Software Download" [Download Index] notification from to SOTA Client using JSON on port 80 over HTTP.
-
-   * Upon the Software Loading Manager's request, SOTA Client can start the update download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
-   * Upon the Software Loading Manager's request, SOTA Client can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
-   * Upon the Software Loading Manager's "Cancel Software Download" request, SOTA Client can interrupt the update download process.
-
-### <a name="wl-34">[WL-34](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-34) SOTA Client sends "Initiate Software Download" notification to RVI Node Client</a>
-
-SOTA Client can accept a "Initiate Software Download" [Download Index] notification to RVI Node Client using JSON on port 80 over HTTP.
-
-   * Upon the SOTA Client's request, RVI Node Client can start the update download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
-   * Upon the SOTA Client's request, RVI Node Client can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
-   * Upon the SOTA Client's "Cancel Software Download" request, RVI Node Client can interrupt the update download process.
-
-### <a name="wl-35">[WL-35](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-35) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server</a>
-
-
-### <a name="wl-39">[WL-39](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-39) RVI Node Client sends "Start Download" notification to SOTA Client</a>
+### <a name="b9-wl-3">[B9-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b9-wl-3) RVI Node Client sends "Start Download" notification to SOTA Client</a>
 
 RVI Node Client can send a "Start Download" notification to SOTA Client using JSON on port 80 over HTTP.
 
@@ -495,35 +457,14 @@ RVI Node Client can send a "Start Download" notification to SOTA Client using JS
    * Upon the RVI Node Client's request, SOTA Client can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
    * Upon the RVI Node Client's "Cancel Software Download" request, SOTA Client can interrupt the update download process.
 
-### <a name="wl-40">[WL-40](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-40) SOTA Client sends "Start Download" notification to Software Loading Manager</a>
-
-SOTA Client can send a "Start Download" notification to Software Loading Manager using JSON on port 80 over HTTP.
-
-   * Upon SOTA Client's request, Software Loading Manager can start the download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
-   * Upon the SOTA Client's request, Software Loading Manager can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
-   * Upon the SOTA Client's "Cancel Software Download" request, Software Loading Manager can interrupt the update download process.
-
-
-
-### <a name="wl-43">[WL-43](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-43) RVI Node Client sends lowest numbered data block to SOTA Client</a>
+### <a name="b9-wl-4">[B9-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b9-wl-4) RVI Node Client sends lowest numbered data block to SOTA Client</a>
 
 RVI Node Client can send the lowest numbered data block to SOTA Client using JSON on port 80 over HTTP.
 
    * Upon RVI Node Client's request, SOTA Client can accept the lowest numbered data block and if the data block is received without errors, it will acknowledge of successful data block receipt in the response body and a 200 status code.
    * Upon RVI Node Client's request, SOTA Client can accept the lowest numbered data block and if the data block has been received before the data block will be discarded and the next data block will be requested.
 
-### <a name="wl-44">[WL-44](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-44) SOTA Client sends lowest numbered data block to Software Loading Manager</a>
-
-SOTA Client can send the lowest numbered data block to Software Loading Manager using JSON on port 80 over HTTP.
-
-   * Upon SOTA Client's request, Software Loading Manager can accept the lowest numbered data block and if the data block is received without errors, it will acknowledge of successful data block receipt in the response body and a 200 status code.
-   * Upon SOTA Client's request, Software Loading Manager can accept the lowest numbered data block and if the data block has been received before the data block will be discarded and the next data block will be requested.
-
-
-
-
-
-### <a name="wl-47">[WL-47](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-47) RVI Node Client sends "Finalise Download" notification to SOTA Client</a>
+### <a name="b9-wl-5">[B9-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b9-wl-5) RVI Node Client sends "Finalize Download" notification to SOTA Client</a>
 
 RVI Node Client can send a "Finalize Download" notification to SOTA Client using JSON on port 80 over HTTP.
 
@@ -531,33 +472,59 @@ RVI Node Client can send a "Finalize Download" notification to SOTA Client using
    * Upon RVI Node Client's request, SOTA Client can confirm the completion of download process and if data blocks are missing, it will respond with 'Incomplete Download' in the response body and a 400 status code.
    * Upon the RVI Node Client's request, SOTA Client can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
 
-### <a name="wl-48">[WL-48](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-48) Software Loading Manager sends Install Report to SOTA Client</a>
+### <a name="b9-wl-6">[B9-WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b9-wl-6) SOTA Client sends Install Report to RVI Node Client</a>
+
+SOTA Client can send an Install Report to RVI Node Client the using JSON on port 80 over HTTP.
+
+   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the installation was finished without errors, it will respond with '*Package ID* success' in the response body and a 200 status code.
+   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
+   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
+
+
+## <a name="b-10">[B-10](#) SOTA Client - Software Loading Manager</a>
+
+### <a name="b10-wl-1">[B10-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b10-wl-1) SOTA Client sends "Software Update Available" notification to Software Loading Manager</a>
+
+SOTA Client can send "Software Update Available" notifications [Package ID, Size, Download Index, Description] to Software Loading Manager using JSON on port 80 over HTTP.
+
+   * Upon SOTA Clients's request, Software Loading Manager can start the software update process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
+   * Upon the SOTA Clients's request, Software Loading Manager can start the software update process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server X times to resume the update.
+
+### <a name="b10-wl-2">[B10-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b10-wl-2) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client</a>
+
+Software Loading Manager can send a "Initiate Software Download" [Download Index] notification from to SOTA Client using JSON on port 80 over HTTP.
+
+   * Upon the Software Loading Manager's request, SOTA Client can start the update download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
+   * Upon the Software Loading Manager's request, SOTA Client can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
+   * Upon the Software Loading Manager's "Cancel Software Download" request, SOTA Client can interrupt the update download process.
+
+### <a name="b10-wl-3">[B10-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b10-wl-3) SOTA Client sends "Initiate Software Download" notification to RVI Node Client</a>
+
+SOTA Client can accept a "Initiate Software Download" [Download Index] notification to RVI Node Client using JSON on port 80 over HTTP.
+
+   * Upon the SOTA Client's request, RVI Node Client can start the update download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
+   * Upon the SOTA Client's request, RVI Node Client can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
+   * Upon the SOTA Client's "Cancel Software Download" request, RVI Node Client can interrupt the update download process.
+
+### <a name="b10-wl-4">[B10-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b10-wl-4) SOTA Client sends "Start Download" notification to Software Loading Manager</a>
+
+SOTA Client can send a "Start Download" notification to Software Loading Manager using JSON on port 80 over HTTP.
+
+   * Upon SOTA Client's request, Software Loading Manager can start the download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
+   * Upon the SOTA Client's request, Software Loading Manager can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
+   * Upon the SOTA Client's "Cancel Software Download" request, Software Loading Manager can interrupt the update download process.
+
+### <a name="b10-wl-5">[B10-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b10-wl-5) SOTA Client sends lowest numbered data block to Software Loading Manager</a>
+
+SOTA Client can send the lowest numbered data block to Software Loading Manager using JSON on port 80 over HTTP.
+
+   * Upon SOTA Client's request, Software Loading Manager can accept the lowest numbered data block and if the data block is received without errors, it will acknowledge of successful data block receipt in the response body and a 200 status code.
+   * Upon SOTA Client's request, Software Loading Manager can accept the lowest numbered data block and if the data block has been received before the data block will be discarded and the next data block will be requested.
+
+### <a name="b10-wl-6">[B10-WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b10-wl-6) Software Loading Manager sends Install Report to SOTA Client</a>
 
 Software Loading Manager can send an Install Report to SOTA Client the using JSON on port 80 over HTTP.
 
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the installation was finished without errors, it will respond with '*Package ID* success' in the response body and a 200 status code.
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
-
-
-
-### <a name="wl-51">[WL-51](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-51) RVI Node Server sends Install Report to SOTA Core</a>
-
-RVI Node Server can send an Install Report to the SOTA Core using JSON on port 80 over HTTP.
-
-   * Upon the RVI Node Server's request, SOTA Core can accept the Install Report and if the installation was finished without errors, it will respond with '*Package ID* success' in the response body and a 200 status code.
-   * Upon the RVI Node Server's request, SOTA Core can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
-   * Upon the RVI Node Server's request, SOTA Core can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
-
-## <a name="sota-46">[SOTA-46](https://advancedtelematic.atlassian.net/browse/SOTA-46) Log in to Admin GUI</a>
-
-
-
-
-
-
-
-
-## <a name="sota-47">[SOTA-47](https://advancedtelematic.atlassian.net/browser/SOTA-47) Navigate Admin GUI
-
-
