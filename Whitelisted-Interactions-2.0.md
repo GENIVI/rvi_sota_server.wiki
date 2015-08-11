@@ -31,17 +31,17 @@
     - [B3-WL-1](#b3-wl-1) Web Server sends new package data to External Resolver.
     - [B3-WL-2](#b3-wl-2) Web Server sends new VIN to External Resolver.
     - [B3-WL-3](#b3-wl-3) Web Server sends filter-to-package association to External Resolver.
+    - [B3-WL-4](#b3-wl-4) Web Server sends new filter data to External Resolver.
 
 
-3. [B4](#b-3) SOTA Core - SOTA Core Database
-    - [B4-WL-1](#b2-wl-1) SOTA Core persists new VIN to SOTA Core Database.
-    - [B4-WL-2](#b2-wl-2) SOTA Core persists new package data to SOTA Core Database.
-    - [B4-WL-3](#b2-wl-3) SOTA Core looks-up Package ID in SOTA Core Database.
+3. [B4](#b-4) SOTA Core - SOTA Core Database
+    - [B4-WL-1](#b4-wl-1) SOTA Core persists new VIN to SOTA Core Database.
+    - [B4-WL-2](#b4-wl-2) SOTA Core persists new package data to SOTA Core Database.
+    - [B4-WL-3](#b4-wl-3) SOTA Core looks-up Package ID in SOTA Core Database.
 
 
 4. [B5](#b-5) SOTA Core - External Resolver
-    - [B5-WL-1](#b5-wl-1) Web Server sends new filter data to External Resolver.
-    - [B5-WL-2](#b5-wl-2) SOTA Core sends Resolve VIN Request to External Resolver.
+    - [B5-WL-1](#b5-wl-1) SOTA Core sends Resolve VIN Request to External Resolver.
 
 
 5. [B6](#b-6) External Resolver - External Resolver Database
@@ -55,14 +55,13 @@
 
 
 6. [B7](#b-7) SOTA Core - RVI Node Server
-    - [B7-WL-1](#b7-wl-1) SOTA Core sends Software Update Meta-data for VIN to RVI Node Server.
+    - [B7-WL-1](#b7-wl-1) SOTA Core sends Software Update Metadata for VIN to RVI Node Server.
     - [B7-WL-2](#b7-wl-2) SOTA Core sends "Software Update Available" notification to RVI Node Server.
     - [B7-WL-3](#b7-wl-3) RVI Node Server sends "Initiate Software Download" notification to SOTA Core.
     - [B7-WL-4](#b7-wl-4) SOTA Core sends "Start Download" notification to RVI Node Server.
     - [B7-WL-5](#b7-wl-5) SOTA Core sends lowest numbered data block to RVI Node Server.
-    - [B7-WL-6](#b7-wl-6) SOTA Core sends lowest numbered data block to RVI Node Server.
-    - [B7-WL-7](#b7-wl-7) SOTA Core sends "Finalize Download" notification to RVI Node Server.
-    - [B7-WL-8](#b7-wl-8) RVI Node Server sends Install Report to SOTA Core.
+    - [B7-WL-6](#b7-wl-6) SOTA Core sends "Finalize Download" notification to RVI Node Server.
+    - [B7-WL-7](#b7-wl-7) RVI Node Server sends Install Report to SOTA Core.
 
 7. [B8](#b-8) RVI Node Server - RVI Node Client
     - [B8-WL-1](#b8-wl-1) RVI Node Server sends "Software Update Available" notification to RVI Node Client.
@@ -192,7 +191,7 @@ The Web Browser can send a Queue Package Request [Package ID, Priority, Date/Tim
    * In response to unauthenticated HTTPS (port 443) requests from Web Browser, Web Server may send an HTTPS 301 response to direct Web Browser to login page
 
 
-## <a name="b-2">[B-2](#) Web Browser - Web Server</a>
+## <a name="b-2">[B-2](#) Web Server - SOTA Core</a>
 
 ### <a name="b2-wl-1">[B2-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b2-wl-1) Web Server sends new package data to SOTA Core</a>
 
@@ -223,89 +222,24 @@ The Web Server can send a Queue Package Request [Package ID, Priority, Date/Time
    * Upon the Web Server's request, Core can start a Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
    * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
-## <a name="b-3">[B-3](#) Web Browser - Web Server</a>
 
+## <a name="b-3">[B-3](#) Web Server - External Resolver</a>
 
-
-
-
-
-
-
-
-
-
-
-
-### <a name="wl-7">[WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-7) Web Server sends new package data to External Resolver</a>
+### <a name="b3-wl-1">[B3-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b3-wl-1) Web Server sends new package data to External Resolver</a>
 
 The Web Server can send new Package data to the External Resolver using JSON over HTTP on port 80.
 
    * Upon the Web Server's request, the External Resolver can start a new Package insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
    * Upon the Web Server's request, the External Resolver can start a new Package insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
 
-### <a name="wl-8">[WL-8](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-8) Web Server sends new vins to External Resolver</a>
+### <a name="b3-wl-2">[B3-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b3-wl-2) Web Server sends new VIN to External Resolver</a>
 
 The Web Server can send new VINs to the External Resolver using JSON over HTTP on port 80.
 
    * Upon the Web Server's request, the External Resolver can start a new VIN insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
    * Upon the Web Server's request, the External Resolver can start a new VIN insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
 
-
-### <a name="wl-11">[WL-11](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-11) External Resolver persists new VIN to External Resolver Database</a>
-
-The External Resolver can persist new VIN data to the External Resolver database in the Database Server over TCP on port 3306.
-
-   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if a new database entry is created, it will respond with a 'Success' message.
-   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if the VIN already exists, it will respond with a 'Record exists' message.
-   * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
-
-## <a name="sota-2">[SOTA-2](https://advancedtelematic.atlassian.net/browse/SOTA-2) Add basic filter with package dependency</a>
-
-### <a name="wl-12">[WL-12](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-12) External Resolver persists new package data to External Resolver Database</a>
-
-The External Resolver can persist new Package data to the External Resolver database in the Database Server over TCP on port 3306.
-
-   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if a new database entry is created, it will respond with a 'Success' message.
-   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if the Package already exists, it will respond with a 'Record exists' message.
-   * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
-
-### <a name="wl-13">[WL-13](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-13) Core persists new VIN to SOTA Core Database</a>
-
-SOTA Core can persist new VIN data to the SOTA Core Database in the Database Server over TCP on port 3306.
-
-   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if a new database entry is created, it will respond with a 'Success' message.
-   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if the VIN already exists, it will respond with a 'Record exists' message.
-   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
-
-### <a name="wl-14">[WL-14](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-14) SOTA Core persists new package data to SOTA Core Database</a>
-
-SOTA Core can persist new package data to the SOTA Core Database in the Database Server over TCP on port 3306.
-
-   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if a new database entry is created, it will respond with a 'Success' message.
-   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if the Package already exists, it will respond with a 'Record exists' message.
-   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
-
-## <a name="sota-2">[SOTA-2](https://advancedtelematic.atlassian.net/browse/SOTA-2) Add basic filter with package dependency</a>
-
-### <a name="wl-16">[WL-16](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-16) Web Server sends new filter data to External Resolver</a>
-
-The Web Server can send a new Filter's data to the External Resolver using JSON over HTTP on port 80.
-
-   * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
-   * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if a database entry already exists, it will respond with a 'Filter already exists' message in the response body and a 409 status code.
-   * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if the Filter expression fails validation, it will respond with a 'Filter failed validation' message in the response body and a 406 status code.
-
-### <a name="wl-17">[WL-17](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-17) External Resolver persists new filter data to External Resolver Database</a>
-
-The External Resolver can persist a new Filter to the Resolver database in the Database Server over TCP on port 3306.
-
-   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Filter data and if a new database entry is created, it will respond with a 'Success' message.
-   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Filter data and if the Filter already exists, it will respond with a 'Record exists' message.
-   * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
-
-
-### <a name="wl-19">[WL-19](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-19) Web Server sends filter-to-package association to External Resolver</a>
+### <a name="b3-wl-3">[B3-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b3-wl-3) Web Server sends filter-to-package association to External Resolver</a>
 
 The Web Server can send a new association between a Filter and a Package to the External Resolver using JSON over HTTP on port 80.
 
@@ -314,7 +248,80 @@ The Web Server can send a new association between a Filter and a Package to the 
    * Upon the Web Server's request, the External Resolver can start a new Filter/Package association insertion process and if the Filter does not exist, it will respond with a 'Filter label does not exist' message in the response body and a 404 status code.
    * Upon the Web Server's request, the External Resolver can start a new Filter/Package association insertion process and if the Package does not exist, it will respond with a Package ID does not exist' message in the response body and a 404 status code.
 
-### <a name="wl-20">[WL-20](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-20) External Resolver persists filter-to-package association to External Resolver Database</a>
+### <a name="b3-wl-4">[B3-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b3-wl-4) Web Server sends new filter data to External Resolver</a>
+
+The Web Server can send a new Filter's data to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if a database entry already exists, it will respond with a 'Filter already exists' message in the response body and a 409 status code.
+   * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if the Filter expression fails validation, it will respond with a 'Filter failed validation' message in the response body and a 406 status code.
+
+
+
+## <a name="b-4">[B-4](#) SOTA Core - SOTA Core Database</a>
+
+### <a name="b4-wl-1">[B4-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b4-wl-1) SOTA Core persists new VIN to SOTA Core Database</a>
+
+SOTA Core can persist new VIN data to the SOTA Core Database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if a new database entry is created, it will respond with a 'Success' message.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if the VIN already exists, it will respond with a 'Record exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="b4-wl-2">[B4-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b4-wl-2) SOTA Core persists new package data to SOTA Core Database</a>
+
+SOTA Core can persist new package data to the SOTA Core Database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if a new database entry is created, it will respond with a 'Success' message.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if the Package already exists, it will respond with a 'Record exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="b4-wl-3">[B4-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b4-wl-3) SOTA Core looks-up Package ID in SOTA Core Database</a>
+
+SOTA Core can perform a lookup operation for a Package ID to the SOTAServer database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Package ID and if an entry is found, it will respond with the Package's data.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Package ID and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+
+## <a name="b-5">[B-5](#) SOTA Core - External Resolver</a>
+
+### <a name="b5-wl-1">[B5-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b5-wl-1) SOTA Core sends Resolve VIN Request to External Resolver</a>
+
+SOTA Core can send a Resolve VIN request to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the SOTA Core's request, the External Resolver can resolve the dependencies for all VINs involved and if the request is processed without errors, it will respond with the subset of all VINs that passed all filters in the response body and a 200 status code.
+   * Upon SOTA Core's request, the External Resolver can resolve the dependencies for all VINs involved and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+
+## <a name="b-6">[B-6](#) External Resolver - External Resolver Database</a>
+
+### <a name="b6-wl-1">[B6-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-1) External Resolver persists new VIN to External Resolver Database</a>
+
+The External Resolver can persist new VIN data to the External Resolver database in the Database Server over TCP on port 3306.
+
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if a new database entry is created, it will respond with a 'Success' message.
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new VIN data and if the VIN already exists, it will respond with a 'Record exists' message.
+   * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="b6-wl-2">[B6-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-2) External Resolver persists new package data to External Resolver Database</a>
+
+The External Resolver can persist new Package data to the External Resolver database in the Database Server over TCP on port 3306.
+
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if a new database entry is created, it will respond with a 'Success' message.
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Package data and if the Package already exists, it will respond with a 'Record exists' message.
+   * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="b6-wl-3">[B6-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-3) External Resolver persists new filter data to External Resolver Database</a>
+
+The External Resolver can persist a new Filter to the Resolver database in the Database Server over TCP on port 3306.
+
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Filter data and if a new database entry is created, it will respond with a 'Success' message.
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Filter data and if the Filter already exists, it will respond with a 'Record exists' message.
+   * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="b6-wl-4">[B6-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-4) External Resolver persists filter-to-package association to External Resolver Database</a>
 
 The External Resolver can persist a new Filter/Package association to the External Resolver database in the Database Server over TCP on port 3306.
 
@@ -324,25 +331,7 @@ The External Resolver can persist a new Filter/Package association to the Extern
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Filter/Package association and if the Package does not exist exist, it will respond with a 'Package does not exist' error message.
    * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
-## <a name="sota-3">[SOTA-3](https://advancedtelematic.atlassian.net/browse/SOTA-3) Initiate software update</a>
-
-
-### <a name="wl-23">[WL-23](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-23) Core looks-up Package ID in Core Database</a>
-
-SOTA Core can perform a lookup operation for a Package ID to the SOTAServer database in the Database Server over TCP on port 3306.
-
-   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Package ID and if an entry is found, it will respond with the Package's data.
-   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Package ID and if no entry is found, it will respond with a 'Record does not exists' message.
-   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
-
-### <a name="wl-24">[WL-24](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-24) Core sends Resolve VIN Request to External Resolver</a>
-
-SOTA Core can send a Resolve VIN request to the External Resolver using JSON over HTTP on port 80.
-
-   * Upon the SOTA Core's request, the External Resolver can resolve the dependencies for all VINs involved and if the request is processed without errors, it will respond with the subset of all VINs that passed all filters in the response body and a 200 status code.
-   * Upon SOTA Core's request, the External Resolver can resolve the dependencies for all VINs involved and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
-
-### <a name="wl-25">[WL-25](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-25) External Resolver looks-up Package ID filters in External Resolver Database</a>
+### <a name="b6-wl-5">[B6-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-5) External Resolver looks-up Package ID filters in External Resolver Database</a>
 
 The External Resolver can perform a lookup operation for all filters associated with a Package ID to the Resolver database in the Database Server over TCP on port 3306.
 
@@ -350,7 +339,7 @@ The External Resolver can perform a lookup operation for all filters associated 
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation for all filters associated with the given Package ID and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
-### <a name="wl-26">[WL-26](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-26) External Resolver looks-up VIN in External Resolver Database</a>
+### <a name="b6-wl-6">[B6-WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-6) External Resolver looks-up VIN in External Resolver Database</a>
 
 The External Resolver can perform a lookup operation for a VIN to the Resolver database in the Database Server over TCP on port 3306.
 
@@ -358,7 +347,7 @@ The External Resolver can perform a lookup operation for a VIN to the Resolver d
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given VIN and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
-### <a name="wl-27">[WL-27](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-27) External Resolver looks-up Package Dependencies in External Resolver Database</a>
+### <a name="b6-wl-7">[B6-WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b6-wl-7) External Resolver looks-up Package Dependencies in External Resolver Database</a>
 
 The External Resolver can perform a lookup operation for all the package dependencies of a VIN to the Resolver database in the Database Server over TCP on port 3306.
 
@@ -366,25 +355,102 @@ The External Resolver can perform a lookup operation for all the package depende
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given VIN and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
-### <a name="wl-28">[WL-28](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-28) Core sends Software Update Metadata for VIN to RVI Node</a>
+
+## <a name="b-7">[B-7](#) SOTA Core - RVI Node Server</a>
+
+### <a name="b7-wl-1">[B7-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-1) SOTA Core sends Software Update Metadata for VIN to RVI Node Server</a>
 
 Core can send a software update [main Package ID, dependent Package IDs to install, date/time interval, priority, creation date/timestamp] for each VIN to the RVI Node using JSON over HTTP on port 80.
 
    * Upon Core's request, the RVI Node can schedule the installation of the software packages listed for every given VIN if the task is scheduled without errors, it will respond with the subset of all VINs that passed all filters in the response body and a 200 status code.
    * Upon Core's request, the RVI Node can schedule the installation of the software packages listed for every given VIN and if any errors occur, it will respond with a 'Task scheduling' message in the response body and a 412 status code.
 
-## <a name="sota-4">[SOTA-4](https://advancedtelematic.atlassian.net/browse/SOTA-4) Accept and receive software updates</a>
-
-### <a name="wl-29">[WL-29](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-29) SOTA Core sends "Start Updaa name=te Available" notification to RVI Node Server</a>
+### <a name="b7-wl-2">[B7-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-2) SOTA Core sends "Software Update Available" notification to RVI Node Server</a>
 
 SOTA Core can send "Software Update Available" notifications [Package ID, Size, Download Index, Description] to RVI Node Server using JSON on port 80 over HTTP.
 
    * Upon SOTA Core's request, the RVI Node Server can start the software update process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
    * Upon SOTA Core's request, the RVI Node Server can start the software update process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server X times to resume the update.
 
-### <a name="wl-30">[WL-30](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-30) RVI Node Server sends "Software Update Available" notification to RVI Node Client</a>
+### <a name="b7-wl-3">[B7-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-3) RVI Node Server sends "Initiate Software Download" notification to SOTA Core</a>
+
+RVI Node Server can send a "Initiate Software Download" [Download Index] notification to SOTA Core using JSON on port 80 over HTTP.
+
+   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
+   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
+   * Upon the RVI Node Server's "Cancel Software Download" request, SOTA Core can interrupt the update download process.
+
+### <a name="b7-wl-4">[B7-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-4) SOTA Core sends "Start Download" notification to RVI Node Server</a>
+
+SOTA Core can send a "Start Download" notification to RVI Node Server using JSON on port 80 over HTTP.
+
+   * Upon SOTA Core's request, RVI Node Server can start the download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
+   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
+   * Upon the RVI Node Server's "Cancel Software Download" request, SOTA Core can interrupt the update download process.
+
+### <a name="b7-wl-5">[B7-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-5) SOTA Core sends lowest numbered data block to RVI Node Server</a>
+
+SOTA Core can send the lowest numbered data block to RVI Node Server using JSON on port 80 over HTTP.
+
+   * Upon SOTA Core's request, RVI Node Server can accept the lowest numbered data block and if the data block is received without errors, it will acknowledge of successful data block receipt in the response body and a 200 status code.
+   * Upon SOTA Core's request, RVI Node Server can accept the lowest numbered data block and if the data block has been received before the data block will be discarded and the next data block will be requested.
+   * Upon SOTA Core's request, RVI Node Server can accept the lowest numbered data block and if the data block is interrupted due to network loss, it will attempt to reconnect X times and transmit again the data block.
+
+### <a name="b7-wl-6">[B7-WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-6) SOTA Core sends "Finalise Download" notification to RVI Node Server</a>
+
+SOTA Core can send a "Finalize Download" notification to RVI Node Server using JSON on port 80 over HTTP.
+
+   * Upon SOTA Core's request, RVI Node Server can confirm the completion of download process and if the download is finished without errors, it will respond with 'Download of *Package ID* complete' in the response body and a 200 status code.
+   * Upon SOTA Core's request, RVI Node Server can confirm the completion of download process and if data blocks are missing, it will respond with 'Incomplete Download' in the response body and a 400 status code.
+   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
+
+### <a name="b7-wl-7">[B7-WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b7-wl-7) SOTA Client sends Install Report to RVI Node Client</a>
+
+SOTA Client can send an Install Report to RVI Node Client the  using JSON on port 80 over HTTP.
+
+   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the installation was finished without errors, it will respond with '*Package ID* success' in the response body and a 200 status code.
+   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
+   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
+
+
+## <a name="b-8">[B-8](#) RVI Node Server - RVI Node Client</a>
+
+### <a name="b8-wl-1">[B8-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b8-wl-1) RVI Node Server sends "Software Update Available" notification to RVI Node Client</a>
 
 RVI Node Server can send "Software Update Available" notifications [Package ID, Size, Download Index, Description] to RVI Node Client.
+
+### <a name="b8-wl-2">[B8-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b8-wl-2) RVI Node Server sends "Start Download" notification to RVI Node Client</a>
+
+RVI Node Server can send a "Start Download" notification to RVI Node Client.
+
+### <a name="b8-wl-3">[B8-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b8-wl-3) RVI Node Server sends lowest numbered data block to RVI Node Client</a>
+
+RVI Node Server can send the lowest numbered data block to RVI Node Client.
+
+### <a name="b8-wl-4">[B8-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b8-wl-4) RVI Node Server sends "Finalise Download" notification to RVI Node Client</a>
+
+RVI Node Server can send a "Finalize Download" notification to RVI Node Client.
+
+### <a name="b8-wl-5">[B8-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b8-wl-5) RVI Node Client sends Install Report to RVI Node Server</a>
+
+RVI Node Client can send an Install Report to the RVI Node Server.
+
+
+## <a name="b-9">[B-9](#) RVI Node Client- SOTA Client</a>
+
+
+
+
+
+
+
+
+
+
+
+
+## <a name="sota-4">[SOTA-4](https://advancedtelematic.atlassian.net/browse/SOTA-4) Accept and receive software updates</a>
+
 
 ### <a name="wl-31">[WL-31](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-31) RVI Node Client sends "Software Update Available" notification to SOTA Client</a>
 
@@ -420,25 +486,6 @@ SOTA Client can accept a "Initiate Software Download" [Download Index] notificat
 
 ### <a name="wl-35">[WL-35](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-35) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server</a>
 
-### <a name="wl-36">[WL-36](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-36) RVI Node Server sends "Initiate Software Download" notification to SOTA Core</a>
-
-RVI Node Server can send a "Initiate Software Download" [Download Index] notification to SOTA Core using JSON on port 80 over HTTP.
-
-   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
-   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
-   * Upon the RVI Node Server's "Cancel Software Download" request, SOTA Core can interrupt the update download process.
-
-### <a name="wl-37">[WL-37](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-37) SOTA Core sends "Start Download" notification to RVI Node Server</a>
-
-SOTA Core can send a "Start Download" notification to RVI Node Server using JSON on port 80 over HTTP.
-
-   * Upon SOTA Core's request, RVI Node Server can start the download process and if the update is finished without errors, it will respond with 'Installation of *Package ID* complete' in the response body and a 200 status code.
-   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
-   * Upon the RVI Node Server's "Cancel Software Download" request, SOTA Core can interrupt the update download process.
-
-### <a name="wl-38">[WL-38](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-38) RVI Node Server sends "Start Download" notification to RVI Node Client</a>
-
-RVI Node Server can send a "Start Download" notification to RVI Node Client.
 
 ### <a name="wl-39">[WL-39](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-39) RVI Node Client sends "Start Download" notification to SOTA Client</a>
 
@@ -456,17 +503,7 @@ SOTA Client can send a "Start Download" notification to Software Loading Manager
    * Upon the SOTA Client's request, Software Loading Manager can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
    * Upon the SOTA Client's "Cancel Software Download" request, Software Loading Manager can interrupt the update download process.
 
-### <a name="wl-41">[WL-41](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-41) SOTA Core sends lowest numbered data block to RVI Node Server</a>
 
-SOTA Core can send the lowest numbered data block to RVI Node Server using JSON on port 80 over HTTP.
-
-   * Upon SOTA Core's request, RVI Node Server can accept the lowest numbered data block and if the data block is received without errors, it will acknowledge of successful data block receipt in the response body and a 200 status code.
-   * Upon SOTA Core's request, RVI Node Server can accept the lowest numbered data block and if the data block has been received before the data block will be discarded and the next data block will be requested.
-   * Upon SOTA Core's request, RVI Node Server can accept the lowest numbered data block and if the data block is interrupted due to network loss, it will attempt to reconnect X times and transmit again the data block.
-
-### <a name="wl-42">[WL-42](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-42) RVI Node Server sends lowest numbered data block to RVI Node Client</a>
-
-RVI Node Server can send the lowest numbered data block to RVI Node Client.
 
 ### <a name="wl-43">[WL-43](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-43) RVI Node Client sends lowest numbered data block to SOTA Client</a>
 
@@ -482,17 +519,9 @@ SOTA Client can send the lowest numbered data block to Software Loading Manager 
    * Upon SOTA Client's request, Software Loading Manager can accept the lowest numbered data block and if the data block is received without errors, it will acknowledge of successful data block receipt in the response body and a 200 status code.
    * Upon SOTA Client's request, Software Loading Manager can accept the lowest numbered data block and if the data block has been received before the data block will be discarded and the next data block will be requested.
 
-### <a name="wl-45">[WL-45](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-45) SOTA Core sends "Finalise Download" notification to RVI Node Server</a>
 
-SOTA Core can send a "Finalize Download" notification to RVI Node Server using JSON on port 80 over HTTP.
 
-   * Upon SOTA Core's request, RVI Node Server can confirm the completion of download process and if the download is finished without errors, it will respond with 'Download of *Package ID* complete' in the response body and a 200 status code.
-   * Upon SOTA Core's request, RVI Node Server can confirm the completion of download process and if data blocks are missing, it will respond with 'Incomplete Download' in the response body and a 400 status code.
-   * Upon the RVI Node Server's request, SOTA Core can start the update download process and if the update is interrupted due to lost network, it will try to reconnect to RVI Node Server to resume the update.
 
-### <a name="wl-46">[WL-46](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-46) RVI Node Server sends "Finalise Download" notification to RVI Node Client</a>
-
-RVI Node Server can send a "Finalize Download" notification to RVI Node Client.
 
 ### <a name="wl-47">[WL-47](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-47) RVI Node Client sends "Finalise Download" notification to SOTA Client</a>
 
@@ -510,17 +539,7 @@ Software Loading Manager can send an Install Report to SOTA Client the using JSO
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
 
-### <a name="wl-49">[WL-49](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-49) SOTA Client sends Install Report to RVI Node Client</a>
 
-SOTA Client can send an Install Report to RVI Node Client the  using JSON on port 80 over HTTP.
-
-   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the installation was finished without errors, it will respond with '*Package ID* success' in the response body and a 200 status code.
-   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
-   * Upon the SOTA Client's request, RVI Node Client can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
-
-### <a name="wl-50">[WL-50](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-50) SOTA Client sends Install Report to RVI Node Client</a>
-
-RVI Node Client can send an Install Report to the RVI Node Server.
 
 ### <a name="wl-51">[WL-51](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-51) RVI Node Server sends Install Report to SOTA Core</a>
 
