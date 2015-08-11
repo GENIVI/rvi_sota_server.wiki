@@ -80,12 +80,12 @@
     - [B9-WL-6](#b9-wl-6) SOTA Client sends Install Report to RVI Node Client.
 
 9. [B10](#b-10) SOTA Client - Software Loading Manager
-    - [WL-32](#wl-32) SOTA Client sends "Software Update Available" notification to Software Loading Manager.
-    - [WL-33](#wl-33) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client.
-    - [WL-34](#wl-34) SOTA Client sends "Initiate Software Download" notification to RVI Node Client.
-    - [WL-40](#wl-40) SOTA Client sends "Start Download" notification to Software Loading Manager.
-    - [WL-44](#wl-44) SOTA Client sends lowest numbered data block to Software Loading Manager.
-    - [WL-48](#wl-48) Software Loading Manager sends Install Report to SOTA Client.
+    - [B10-WL-1](#b10-wl-1) SOTA Client sends "Software Update Available" notification to Software Loading Manager.
+    - [B10-WL-2](#b10-wl-2) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client.
+    - [B10-WL-3](#b10-wl-3) SOTA Client sends "Initiate Software Download" notification to RVI Node Client.
+    - [B10-WL-4](#b10-wl-4) SOTA Client sends "Start Download" notification to Software Loading Manager.
+    - [B10-WL-5](#b10-wl-5) SOTA Client sends lowest numbered data block to Software Loading Manager.
+    - [B10-WL-6](#b10-wl-6) Software Loading Manager sends Install Report to SOTA Client.
 
 10. [B11](#b-11) Charging & Billing API - SOTA Core
 
