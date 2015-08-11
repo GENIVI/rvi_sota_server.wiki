@@ -18,6 +18,7 @@
     - [B1-WL-15](#b1-wl-15) Web Browser sends a request for an Admin GUI resource to Web Server, along with a session cookie.
     - [B1-WL-16](#b1-wl-16) Web Server sends Admin GUI resource HTML and associated assets to Web Browser.
     - [B1-WL-17](#b1-wl-17) Web Server sends a redirection to the login page for unauthenticated users.
+    - [B1-WL-18](#b1-wl-18) Web Browser sends a List Queue Package Request to Web Server.
 
 
 2. [B2](#b-2) Web Server - SOTA Core
@@ -25,6 +26,7 @@
     - [B2-WL-2](#b2-wl-2) Web Server sends new VIN to SOTA Core.
     - [B2-WL-3](#b2-wl-3) Web Server sends new campaign data to SOTA Core.
     - [B2-WL-4](#b2-wl-4) Web Server sends Queue Package Request to SOTA Core.
+    - [B2-WL-5](#b2-wl-5) Web Server sends List Queue Package Request to SOTA Core.
 
 
 3. [B3](#b-3) Web Server - External Resolver
@@ -38,6 +40,7 @@
     - [B4-WL-1](#b4-wl-1) SOTA Core persists new VIN to SOTA Core Database.
     - [B4-WL-2](#b4-wl-2) SOTA Core persists new package data to SOTA Core Database.
     - [B4-WL-3](#b4-wl-3) SOTA Core looks-up Package ID in SOTA Core Database.
+    - [B4-WL-4](#b4-wl-4) SOTA Core looks-up Updates in SOTA Core Database.
 
 
 4. [B5](#b-5) SOTA Core - External Resolver
@@ -190,6 +193,14 @@ The Web Browser can send a Queue Package Request [Package ID, Priority, Date/Tim
 
    * In response to unauthenticated HTTPS (port 443) requests from Web Browser, Web Server may send an HTTPS 301 response to direct Web Browser to login page
 
+### <a name="b1-wl-18">[B1-WL-18](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#b1-wl-18) Web Browser sends a List Queue Package Request to Web Server</a>
+
+The Web Browser can send a List Queue Package Request {[Package ID, Priority, Date/Time Interval], [...]} to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a List Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a List Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
+   * Upon the Web Browser's request, the Web Server can start a List Queue Package Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
 
 ## <a name="b-2">[B-2](#) Web Server - SOTA Core</a>
 
@@ -221,6 +232,14 @@ The Web Server can send a Queue Package Request [Package ID, Priority, Date/Time
    * Upon the Web Server's request, Core can start a Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
    * Upon the Web Server's request, Core can start a Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
    * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+### <a name="b2-wl-5">[B2-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#b2-wl-5) Web Server sends a List Queue Package Request to SOTA Core</a>
+
+The Web Server can send a List Queue Package Request {[Package ID, Priority, Date/Time Interval], [...]} to SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, SOTA Core can start a List Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
+   * Upon the Web Server's request, SOTA Core can start a List Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
+   * Upon the Web Server's request, SOTA Core can start a List Queue Package Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
 
 ## <a name="b-3">[B-3](#) Web Server - External Resolver</a>
@@ -278,10 +297,18 @@ SOTA Core can persist new package data to the SOTA Core Database in the Database
 
 ### <a name="b4-wl-3">[B4-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#b4-wl-3) SOTA Core looks-up Package ID in SOTA Core Database</a>
 
-SOTA Core can perform a lookup operation for a Package ID to the SOTAServer database in the Database Server over TCP on port 3306.
+SOTA Core can perform a lookup operation for a Package ID in the SOTAServer database in the Database Server over TCP on port 3306.
 
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Package ID and if an entry is found, it will respond with the Package's data.
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Package ID and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="b4-wl-4">[B4-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#b4-wl-4) SOTA Core looks-up Updates in SOTA Core Database</a>
+
+SOTA Core can perform a lookup operation for an Update in the SOTAServer database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Update ID and if an entry is found, it will respond with the Package's data.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Update ID and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
 
