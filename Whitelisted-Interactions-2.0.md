@@ -1,6 +1,30 @@
-## <a name='TOC'>Table of Contents</a>
+## <a name='TOC'>List of whitelisted interactions per boundary</a>
 
-1. [SOTA-1](#sota-1) Add VIN and Package ([JIRA](https://advancedtelematic.atlassian.net/browse/SOTA-1))
+1. [B1](#b-1) Web Browser - Web Server
+
+2. [B2](#b-2) Web Server - SOTA Core
+
+3. [B3](#b-3) SOTA Core - SOTA Core Database
+
+4. [B4](#b-4) SOTA Core - External Resolver
+
+5. [B5](#b-5) External Resolver - External Resolver Database
+
+6. [B6](#b-6) SOTA Core - RVI Node Server
+
+7. [B7](#b-7) RVI Node Server - RVI Node Client
+
+8. [B8](#b-8) RVI Node Client- SOTA Client
+
+9. [B9](#b-9) SOTA Client - Software Loading Manager
+
+10. [B10](#b-10) Charging & Billing API - SOTA Core
+
+11. [B11](#b-11) Logistics & Provisioning API - SOTA Core
+
+
+
+
     - [WL-1](#wl-1) Web Server sends index.html page to Web Browser
     - [WL-2](#wl-2) Web Server sends Javascript scripts linked in index.html to Web Browser
     - [WL-3](#wl-3) Web Server sends CSS stylesheets linked in index.html to Web Browser
