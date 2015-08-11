@@ -1,79 +1,77 @@
 ## <a name='TOC'>List of whitelisted interactions per boundary</a>
 
 1. [B1](#b-1) Web Browser - Web Server
+    - [B1-WL-1](#b1-wl-1) Web Server sends index.html page to Web Browser.
+    - [B1-WL-2](#b1-wl-2) Web Server sends Javascript scripts linked in index.html to Web Browser.
+    - [B1-WL-3](#b1-wl-3) Web Server sends CSS stylesheets linked in index.html to Web Browser.
+    - [B1-WL-4](#b1-wl-4) Web Browser sends new VIN to Web Server.
+    - [WL-9](#wl-9) Web Browser sends new campaign to Web Server.
+    - [WL-15](#wl-15) Web Browser sends new filter data to Web Server.
+    - [WL-18](#wl-18) Web Browser sends filter-to-package association to Web Server.
+    - [WL-21](#wl-21) Web Browser sends Queue Package Request to Web Server
 
 2. [B2](#b-2) Web Server - SOTA Core
-
-3. [B3](#b-3) SOTA Core - SOTA Core Database
-
-4. [B4](#b-4) SOTA Core - External Resolver
-
-5. [B5](#b-5) External Resolver - External Resolver Database
-
-6. [B6](#b-6) SOTA Core - RVI Node Server
-
-7. [B7](#b-7) RVI Node Server - RVI Node Client
-
-8. [B8](#b-8) RVI Node Client- SOTA Client
-
-9. [B9](#b-9) SOTA Client - Software Loading Manager
-
-10. [B10](#b-10) Charging & Billing API - SOTA Core
-
-11. [B11](#b-11) Logistics & Provisioning API - SOTA Core
-
-
-
-
-    - [WL-1](#wl-1) Web Server sends index.html page to Web Browser
-    - [WL-2](#wl-2) Web Server sends Javascript scripts linked in index.html to Web Browser
-    - [WL-3](#wl-3) Web Server sends CSS stylesheets linked in index.html to Web Browser
-    - [WL-4](#wl-4) Web Browser sends new VIN to Web Server
     - [WL-5](#wl-5) Web Server sends new package data to SOTA Core
     - [WL-6](#wl-6) Web Server sends new VIN to SOTA Core
+    - [WL-10](#wl-10) Web Server sends new campaign to SOTA Core
+    - [WL-22](#wl-22) Web Server sends Queue Package Request to SOTA Core
+
+3. [B3](#b-3) Web Server - External Resolver
     - [WL-7](#wl-7) Web Server sends new package data to External Resolver
     - [WL-8](#wl-8) Web Server sends new VIN to External Resolver
-    - [WL-9](#wl-9) Web Browser sends new campaign to Web Server
-    - [WL-10](#wl-10) Web Server sends new campaign to SOTA Core
-    - [WL-11](#wl-11) External Resolver persists new VIN to External Resolver Database
-    - [WL-12](#wl-12) External Resolver persists new package data to External Resolver Database
+    - [WL-19](#wl-19) Web Server sends filter-to-package association to External Resolver
+
+3. [B4](#b-3) SOTA Core - SOTA Core Database
     - [WL-13](#wl-13) SOTA Core persists new VIN to SOTA Core Database
     - [WL-14](#wl-14) SOTA Core persists new package data to SOTA Core Database
-1. [SOTA-2](#sota-2) Add basic filter with package dependency ([JIRA](https://advancedtelematic.atlassian.net/browse/SOTA-2))
-    - [WL-15](#wl-15) Web Browser sends new filter data to Web Server
-    - [WL-16](#wl-16) Web Server sends new filter data to External Resolver
-    - [WL-17](#wl-17) External Resolver persists new filter data to External Resolver Database
-    - [WL-18](#wl-18) Web Browser sends filter-to-package association to Web Server
-    - [WL-19](#wl-19) Web Server sends filter-to-package association to External Resolver
-    - [WL-20](#wl-20) External Resolver persists filter-to-package assocation to External Resolver Database
-1. [SOTA-3](#sota-3) Initiate software update ([JIRA](https://advancedtelematic.atlassian.net/browse/SOTA-3))
-    - [WL-21](#wl-21) Web Browser sends Queue Package Request to Web Server
-    - [WL-22](#wl-22) Web Server sends Queue Package Request to SOTA Core
     - [WL-23](#wl-23) SOTA Core looks-up Package ID in SOTA Core Database
+
+4. [B5](#b-5) SOTA Core - External Resolver
+    - [WL-16](#wl-16) Web Server sends new filter data to External Resolver
     - [WL-24](#wl-24) SOTA Core sends Resolve VIN Request to External Resolver
+
+5. [B6](#b-6) External Resolver - External Resolver Database
+    - [WL-11](#wl-11) External Resolver persists new VIN to External Resolver Database
+    - [WL-12](#wl-12) External Resolver persists new package data to External Resolver Database
+    - [WL-17](#wl-17) External Resolver persists new filter data to External Resolver Database
+    - [WL-20](#wl-20) External Resolver persists filter-to-package assocation to External Resolver Database
     - [WL-25](#wl-25) External Resolver looks-up Package ID filters in External Resolver Database
     - [WL-26](#wl-26) External Resolver looks-up VIN in External Resolver Database
     - [WL-27](#wl-27) External Resolver looks-up Package Dependencies in External Resolver Database
-    - [WL-28](#wl-28) SOTA Core sends Software Update Metadata for VIN to RVI Node
-1. [SOTA-4](#sota-4) Accept and receive software updates ([JIRA](https://advancedtelematic.atlassian.net/browse/SOTA-4))
+
+
+6. [B7](#b-7) SOTA Core - RVI Node Server
+    - [WL-28](#wl-28) SOTA Core sends Software Update Metadata for VIN to RVI Node Server
     - [WL-29](#wl-29) SOTA Core sends "Software Update Available" notification to RVI Node Server
-    - [WL-30](#wl-30) RVI Node Server sends "Software Update Available" notification to RVI Node Client
-    - [WL-31](#wl-31) RVI Node Client sends "Software Update Available" notification to SOTA Client
-    - [WL-32](#wl-32) SOTA Client sends "Software Update Available" notification to Software Loading Manager
-1. [SOTA-5](#sota-5) Accept and receive software updates ([JIRA](https://advancedtelematic.atlassian.net/browse/SOTA-5))
-    - [WL-33](#wl-33) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client
-    - [WL-34](#wl-34) SOTA Client sends "Initiate Software Download" notification to RVI Node Client
-    - [WL-35](#wl-35) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server
     - [WL-36](#wl-36) RVI Node Server sends "Initiate Software Download" notification to SOTA Core
     - [WL-37](#wl-37) SOTA Core sends "Start Download" notification to RVI Node Server
-    - [WL-38](#wl-38) RVI Node Server sends "Start Download" notification to RVI Node Client
-    - [WL-39](#wl-39) RVI Node Client sends "Start Download" notification to SOTA Client
-    - [WL-40](#wl-40) SOTA Client sends "Start Download" notification to Software Loading Manager
     - [WL-41](#wl-41) SOTA Core sends lowest numbered data block to RVI Node Server
-    - [WL-42](#wl-42) RVI Node Server sends lowest numbered data block to RVI Node Client
-    - [WL-43](#wl-43) RVI Node Client sends lowest numbered data block to SOTA Client
-    - [WL-44](#wl-44) SOTA Client sends lowest numbered data block to Software Loading Manager
+    - [WL-41](#wl-41) SOTA Core sends lowest numbered data block to RVI Node Server
     - [WL-45](#wl-45) SOTA Core sends "Finalise Download" notification to RVI Node Server
+
+7. [B8](#b-8) RVI Node Server - RVI Node Client
+    - [WL-30](#wl-30) RVI Node Server sends "Software Update Available" notification to RVI Node Client
+    - [WL-38](#wl-38) RVI Node Server sends "Start Download" notification to RVI Node Client
+    - [WL-42](#wl-42) RVI Node Server sends lowest numbered data block to RVI Node Client
+
+8. [B9](#b-9) RVI Node Client- SOTA Client
+    - [WL-31](#wl-31) RVI Node Client sends "Software Update Available" notification to SOTA Client
+    - [WL-35](#wl-35) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server
+    - [WL-39](#wl-39) RVI Node Client sends "Start Download" notification to SOTA Client
+    - [WL-43](#wl-43) RVI Node Client sends lowest numbered data block to SOTA Client
+
+9. [B10](#b-10) SOTA Client - Software Loading Manager
+    - [WL-32](#wl-32) SOTA Client sends "Software Update Available" notification to Software Loading Manager
+    - [WL-33](#wl-33) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client
+    - [WL-34](#wl-34) SOTA Client sends "Initiate Software Download" notification to RVI Node Client
+    - [WL-40](#wl-40) SOTA Client sends "Start Download" notification to Software Loading Manager
+    - [WL-44](#wl-44) SOTA Client sends lowest numbered data block to Software Loading Manager
+
+10. [B11](#b-11) Charging & Billing API - SOTA Core
+
+11. [B12](#b-12) Logistics & Provisioning API - SOTA Core
+
+
     - [WL-46](#wl-46) RVI Node Server sends "Finalise Download" notification to RVI Node Client
     - [WL-47](#wl-47) RVI Node Client sends "Finalise Download" notification to SOTA Client
     - [WL-48](#wl-48) Software Loading Manager sends Install Report to SOTA Client
@@ -319,7 +317,7 @@ Core can send a software update [main Package ID, dependent Package IDs to insta
 
 ## <a name="sota-4">[SOTA-4](https://advancedtelematic.atlassian.net/browse/SOTA-4) Accept and receive software updates</a>
 
-### <a name="wl-29">[WL-29](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-29) SOTA Core sends "Start Update Available" notification to RVI Node Server</a>
+### <a name="wl-29">[WL-29](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-29) SOTA Core sends "Start Updaa name=te Available" notification to RVI Node Server</a>
 
 SOTA Core can send "Software Update Available" notifications [Package ID, Size, Download Index, Description] to RVI Node Server using JSON on port 80 over HTTP.
 
