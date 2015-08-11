@@ -93,42 +93,128 @@
 
 
 
-## <a name="sota-1">[SOTA-1](https://advancedtelematic.atlassian.net/browse/SOTA-1) Add VIN and Package</a>
+## <a name="b-1">[B-1](https://advancedtelematic.atlassian.net/browse/B-1) Web Browser - Web Server</a>
 
-### <a name="wl-1">[WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-1) Web Server sends index.html page to Web Browser</a>
+### <a name="b1-wl-1">[B1-WL-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-1) Web Server sends index.html page to Web Browser</a>
 
 The Web Server can send the index.html file to the Web Browser, over HTTP on port 80.
 
    * Upon the Web Browser's request for /index.html, the Web Server will respond with the index.html HTML file and a 200 status code.
    * Upon the Web Browser's request for another HTML file, the Web Server will respond with a response with 409 status code.
 
-### <a name="wl-2">[WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-2) Web Server sends Javascript scripts linked in index.html to Web Browser</a>
+### <a name="b1-wl-2">[B1-WL-2](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-2) Web Server sends Javascript scripts linked in index.html to Web Browser</a>
 
 The Web Server can send the Javascript scripts linked in index.html to the Web Browser over HTTP on port 80.
 
    * Upon the Web Browser's request, the Web Server will respond with the Javascript files linked in and a 200 status code.
    * Upon the Web Browser's request for an unknown or not approved Javascript script, the Web Server will respond with a response with 409 status code.
 
-### <a name="wl-3">[WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-3) Web Server sends CSS Stylesheet files linked in index.html to Web Browser</a>
+### <a name="b1-wl-3">[B1-WL-3](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-3) Web Server sends CSS stylesheets linked in index.html to Web Browser</a>
 
 The Web Server can send the CSS Stylesheet files linked in index.html to the Web Browser over HTTP on port 80.
 
    * Upon the Web Browser's request, the Web Server will respond with the CSS Stylesheet files linked in and a 200 status code.
    * Upon the Web Browser's request for an unknown or not approved CSS Stylesheet file, the Web Server will respond with a response with 409 status code.
 
-### <a name="wl-4">[WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-4) Web Browser sends new VIN to Web Server</a>
+### <a name="b1-wl-4">[B1-WL-4](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-4) Web Browser sends new VIN to Web Server</a>
 
 The Web Browser can send new VIN data to the Web Server that conform to the VIN standard (17 digits long, only capital letters and numbers), using JSON over HTTP on port 80.
 
    * Upon the Web Browser's request, the Web Server can start a new VIN insertion process and if a new database entry is created, it will respond with a 'Row Inserterd' message in the response body and a 200 status code.
    * Upon the Web Browser's request, the Web Server can start a new VIN insertion process and if a database entry already exists, it will respond with a 'VIN alread exists' message in the response body and a 409 status code.
 
-### <a name="wl-5">[WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-5) Web Server sends new package data to SOTA Core</a>
+### <a name="b1-wl-5">[B1-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-5) Web Browser sends new campaign data to Web Server</a>
+
+The Web Browser can send new a Campaign (Package ID, Priority, Start Time, End Time) to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browsers's request, the Web Server can look for the Package ID lookup process and if the Package exists, it will respond with a 'Campaign created' message in the response body and a 200 status code.
+   * Upon the Web Browsers's request, the Web Server can lookup for the Package ID, and if the Package does not exist, it will respond with a 'Unknown Package ID' message in the response body and a 404 status code.
+
+
+### <a name="b1-wl-5">[B1-WL-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-5) Web Server sends new package data to SOTA Core</a>
 
 The Web Server can send the new package data to the SOTA Core using JSON over HTTP on port 80.
 
    * Upon the Web Server's request, SOTA Core can start a new Package insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
    * Upon the Web Server's request, SOTA Core can start a new Package insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
+
+### <a name="b1-wl-6">[B1-WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-6) Web Browser sends new filter data to Web Server</a>
+
+The Web Browser can send a new Filter's data to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a new Filter insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a new Filter insertion process and if a database entry already exists, it will respond with a 'Filter already exists' message in the response body and a 409 status code.
+
+### <a name="b1-wl-7">[B1-WL-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-7) Web Browser sends filter-to-package association to Web Server</a>
+
+The Web Browser can send a new association between a Filter and a Package to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a new Filter/Package association insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a new Filter/Package association insertion process and if a database entry already exists, it will respond with a 'Filter/Package association already exists' message in the response body and a 409 status code.
+
+### <a name="b1-wl-8">[B1-WL-8](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-8) Web Browser sends Queue Package Request to Web Server</a>
+
+The Web Browser can send a Queue Package Request [Package ID, Priority, Date/Time Interval] to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
+   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+### <a name="b1-wl-9">[B1-WL-9](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-9) Web Server sends login page and assets to Web Browser</a>
+
+   * Upon receiving unauthenticated request from Web Browser, Web Server sends login page HTML and assets over HTTPS (port 443) to Web Browser.
+
+### <a name="b1-wl-10">[B1-WL-10](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-10) Web Browser sends login credentials to Web Server</a>
+
+   * When user enters and submit credentials in Web Browser, Web Browser sends the credentials to Web Server over HTTPS POST (port 443),
+   * If the credentials are valid, Web Server sends Admin GUI page content and session cookie to Web Browser over HTTPS (port 443)
+   * If the credentials are invalid, Web Server sends Access Denied (HTTP 401) to Web Browser over HTTPS (port 443)
+
+### <a name="b1-wl-11">[B1-WL-11](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-11) Web Server sends session cookie to Web Browser</a>
+
+   * In response to a request from a Web Browser, Web Server may include an HTTP Cookie to establish a session
+
+### <a name="b1-wl-12">[B1-WL-12](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-12) Web Browser sends session cookie to Web Server</a>
+
+   * When requesting resources from Web Server, Web Browser may include any locally stored HTTP Cookie associated with the Admin GUI domain
+
+### <a name="b1-wl-13">[B1-WL-13](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-13) Web Server sends a redirection to login page for unauthenticated users</a>
+
+   * In response to HTTPS (port 443) requests from a Web Browser, the Web Server may send HTTPS 301 redirect responses to unauthenticated clients
+
+### <a name="b1-wl-14">[B1-WL-14](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-14) Web Server sends a redirection back to the last requested page for authenticated users</a>
+
+   * In response to HTTPS (port 443) requests from a Web Browser that include valid login credentials, the Web Server may send an HTTPS 301 response to authenticated clients for protected resources.
+
+### <a name="b1-wl-15">[B1-WL-15](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-15) Web Browser sends a request for an Admin GUI resource to Web Server, along with a session cookie</a>
+
+   * Web Browser may send HTTPS (port 443) requests to Web Server on behalf of user for protected Admin GUI resources
+   * Requests may include any locally stored Cookies associated with the Admin GUI Domain
+
+### <a name="b1-wl-16">[B1-WL-16](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-16) Web Server sends Admin GUI resource HTML and associated assets to Web Browser</a>
+
+   * In response to authenticated HTTPS (port 443) requests from Web Browser for protected Admin GUI resources, Web Server may send back associated HTML and resources to render resource details and necessary hyperlinks, JavaScript code, assets, etc. to Web Browser.
+
+### <a name="b1-wl-17">[B1-WL-17](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#b1-wl-17) Web Server sends a redirection to the login page for unauthenticated users</a>
+
+   * In response to unauthenticated HTTPS (port 443) requests from Web Browser, Web Server may send an HTTPS 301 response to direct Web Browser to login page
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### <a name="wl-6">[WL-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-6) Web Server sends new VIN to SOTA Core</a>
 
@@ -150,14 +236,6 @@ The Web Server can send new VINs to the External Resolver using JSON over HTTP o
 
    * Upon the Web Server's request, the External Resolver can start a new VIN insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
    * Upon the Web Server's request, the External Resolver can start a new VIN insertion process and if a database entry already exists, it will respond with a 'VIN already exists' message in the response body and a 409 status code.
-
-
-### <a name="wl-9">[WL-9](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-9) Web Browser sends new campaign data to Web Server</a>
-
-The Web Browser can send new a Campaign (Package ID, Priority, Start Time, End Time) to the Web Server using JSON over HTTP on port 80.
-
-   * Upon the Web Browsers's request, the Web Server can look for the Package ID lookup process and if the Package exists, it will respond with a 'Campaign created' message in the response body and a 200 status code.
-   * Upon the Web Browsers's request, the Web Server can lookup for the Package ID, and if the Package does not exist, it will respond with a 'Unknown Package ID' message in the response body and a 404 status code.
 
 
 ### <a name="wl-10">[WL-10](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-10) Web Server sends new campaign data to SOTA Core</a>
@@ -204,13 +282,6 @@ SOTA Core can persist new package data to the SOTA Core Database in the Database
 
 ## <a name="sota-2">[SOTA-2](https://advancedtelematic.atlassian.net/browse/SOTA-2) Add basic filter with package dependency</a>
 
-### <a name="wl-15">[WL-15](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-15) Web Browser sends new filter data to Web Server</a>
-
-The Web Browser can send a new Filter's data to the Web Server using JSON over HTTP on port 80.
-
-   * Upon the Web Browser's request, the Web Server can start a new Filter insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
-   * Upon the Web Browser's request, the Web Server can start a new Filter insertion process and if a database entry already exists, it will respond with a 'Filter already exists' message in the response body and a 409 status code.
-
 ### <a name="wl-16">[WL-16](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-16) Web Server sends new filter data to External Resolver</a>
 
 The Web Server can send a new Filter's data to the External Resolver using JSON over HTTP on port 80.
@@ -227,12 +298,6 @@ The External Resolver can persist a new Filter to the Resolver database in the D
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Filter data and if the Filter already exists, it will respond with a 'Record exists' message.
    * If the External Resolver does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
-### <a name="wl-18">[WL-18](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-18) Web Browser sends filter-to-package associate to Web Server</a>
-
-The Web Browser can send a new association between a Filter and a Package to the Web Server using JSON over HTTP on port 80.
-
-   * Upon the Web Browser's request, the Web Server can start a new Filter/Package association insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
-   * Upon the Web Browser's request, the Web Server can start a new Filter/Package association insertion process and if a database entry already exists, it will respond with a 'Filter/Package association already exists' message in the response body and a 409 status code.
 
 ### <a name="wl-19">[WL-19](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-19) Web Server sends filter-to-package association to External Resolver</a>
 
@@ -255,13 +320,6 @@ The External Resolver can persist a new Filter/Package association to the Extern
 
 ## <a name="sota-3">[SOTA-3](https://advancedtelematic.atlassian.net/browse/SOTA-3) Initiate software update</a>
 
-### <a name="wl-21">[WL-21](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-21) Web Browser sends Queue Package Require to Web Server</a>
-
-The Web Browser can send a Queue Package Request [Package ID, Priority, Date/Time Interval] to the Web Server using JSON over HTTP on port 80.
-
-   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if a request is processed without errors, it will respond with a unique Install Request ID in the response body and a 200 status code.
-   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if the given package ID is not found, it will respond with a 'Package ID does not exist' message in the response body and a 404 status code.
-   * Upon the Web Browser's request, the Web Server can start a Queue Package Request process and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
 ### <a name="wl-22">[WL-22](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-22) Web Server sends Queue Package Request to Core</a>
 
@@ -476,43 +534,13 @@ RVI Node Server can send an Install Report to the SOTA Core using JSON on port 8
 
 ## <a name="sota-46">[SOTA-46](https://advancedtelematic.atlassian.net/browse/SOTA-46) Log in to Admin GUI</a>
 
-### <a name="wl-52">[WL-52](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-52) Web Server sends login page and assets to Web Browser</a>
 
-   * Upon receiving unauthenticated request from Web Browser, Web Server sends login page HTML and assets over HTTPS (port 443) to Web Browser.
 
-### <a name="wl-53">[WL-53](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-53) Web Browser sends login credentials to Web Server</a>
 
-   * When user enters and submit credentials in Web Browser, Web Browser sends the credentials to Web Server over HTTPS POST (port 443),
-   * If the credentials are valid, Web Server sends Admin GUI page content and session cookie to Web Browser over HTTPS (port 443)
-   * If the credentials are invalid, Web Server sends Access Denied (HTTP 401) to Web Browser over HTTPS (port 443)
 
-### <a name="wl-54">[WL-54](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-54) Web Server sends session cookie to Web Browser</a>
 
-   * In response to a request from a Web Browser, Web Server may include an HTTP Cookie to establish a session
 
-### <a name="wl-55">[WL-55](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-55) Web Browser sends session cookie to Web Server</a>
-
-   * When requesting resources from Web Server, Web Browser may include any locally stored HTTP Cookie associated with the Admin GUI domain
-
-### <a name="wl-56">[WL-56](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-56) Web Server sends redirect to login page for unauthenticated user</a>
-
-   * In response to HTTPS (port 443) requests from a Web Browser, the Web Server may send HTTPS 301 redirect responses to unauthenticated clients
-
-### <a name="wl-57">[WL-57](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-57) Web Server sends redirect back to original request page for logged-in user</a>
-
-   * In response to HTTPS (port 443) requests from a Web Browser that include valid login credentials, the Web Server may send an HTTPS 301 response to authenticated clients for protected resources.
 
 ## <a name="sota-47">[SOTA-47](https://advancedtelematic.atlassian.net/browser/SOTA-47) Navigate Admin GUI
 
-### <a name="wl-58">[WL-58](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-58) Web Browser sends request for Admin GUI resource to Web Server, submitting session cookie</a>
 
-   * Web Browser may send HTTPS (port 443) requests to Web Server on behalf of user for protected Admin GUI resources
-   * Requests may include any locally stored Cookies associated with the Admin GUI Domain
-
-### <a name="wl-59">[WL-59](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-59) Web Server sends Admin GUI resource HTML and associated assets to Web Browser</a>
-
-   * In response to authenticated HTTPS (port 443) requests from Web Browser for protected Admin GUI resources, Web Server may send back associated HTML and resources to render resource details and necessary hyperlinks, JavaScript code, assets, etc. to Web Browser.
-
-### <a name="wl-56">[WL-56](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions#wl-56) Web Server sends redirect to login page for unauthenticated user</a>
-
-   * In response to unauthenticated HTTPS (port 443) requests from Web Browser, Web Server may send an HTTPS 301 response to direct Web Browser to login page
