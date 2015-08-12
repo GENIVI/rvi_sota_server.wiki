@@ -29,6 +29,7 @@
     - [WL-B1-26](#WL-B1-26) Web Browser sends Updates Packages per VIN Request to Web Server.
     - [WL-B1-27](#WL-B1-27) Web Browser sends View Packages per VIN Request to Web Server.
     - [WL-B1-28](#WL-B1-28) Web Browser sends View VINs per Package Request to Web Server.
+    - [WL-B1-29](#WL-B1-29) Web Browser sends new component data to Web Server.
 
 
 2. [B2](#b-2) Web Server - SOTA Core
@@ -43,6 +44,7 @@
     - [WL-B2-9](#WL-B2-9) Web Server sends Updates Packages per VIN Request to SOTA Core.
     - [WL-B2-10](#WL-B2-10) Web Server sends View Packages per VIN Request to SOTA Core.
     - [WL-B2-11](#WL-B2-11) Web Server sends View VINs per Package Request to SOTA Core.
+    - [WL-B2-12](#WL-B2-12) Web Server sends new component data to SOTA Core.
 
 
 3. [B3](#b-3) Web Server - External Resolver
@@ -66,6 +68,7 @@
     - [WL-B4-6](#WL-B4-6) SOTA Core looks-up for Packages per VIN in SOTA Core Database.
     - [WL-B4-7](#WL-B4-7) SOTA Core updates Packages per VIN in SOTA Core Database.
     - [WL-B4-8](#WL-B4-6) SOTA Core looks-up for VINs per Package in SOTA Core Database.
+    - [WL-B4-9](#WL-B4-9) SOTA Core persists new Component to SOTA Core Database.
 
 
 5. [B5](#b-5) SOTA Core - External Resolver
@@ -324,6 +327,13 @@ The Web Browser can send a View VINs per Package Request to the Web Server using
    * Upon the Web Browser's request, the Web Server can start a View VINs per Package Request process and if the given Package does not exist, it will respond with a 'Package does not exist' message in the response body and a 409 status code.
    * Upon the Web Browser's request, the Web Server can start a View VINs per Package Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
 
+### <a name="WL-B1-29">[WL-B1-29](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-29) Web Browser sends new component data to Web Server</a>
+
+The Web Browser can send a new Component's data to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a new Component insertion process and if a new database entry is created, it will respond with a 'Row Inserted' message in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a new Component insertion process and if a database entry already exists, it will respond with a 'Component already exists' message in the response body and a 409 status code.
+
 
 ## <a name="b-2">[B-2](#) Web Server - SOTA Core</a>
 
@@ -417,6 +427,13 @@ The Web Server can send a View VINs per Package Request to SOTA Core using JSON 
    * Upon the Web Server's request, SOTA Core can start a View VINs per Package Request Request process and if a request is processed without errors, it will respond with the VINs that have installed the selected Package in the response body and a 200 status code.
    * Upon the Web Server's request, SOTA Core can start a View VINs per Package Request process and if the given Package does not exist, it will respond with a 'Package does not exist' message in the response body and a 409 status code.
    * Upon the Web Server's request, SOTA Core can start a View VINs per Package Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B2-12">[WL-B2-12](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-12) Web Server sends new component data to SOTA Core</a>
+
+The Web Server can send new a Component to SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, SOTA Core can look for the Component ID lookup process and if the Component exists, it will respond with a 'Component already created' message in the response body and a 200 status code.
+   * Upon the Web Server's request, SOTA Core can lookup for the Component ID, and if the Component does not exist, it will respond with a 'Unknown Package ID' message in the response body and a 404 status code.
 
 
 ## <a name="b-3">[B-3](#) Web Server - External Resolver</a>
@@ -556,6 +573,14 @@ SOTA Core can perform a lookup operation for the VINs with have installed the Pa
 
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Package ID and if an entry is found, it will respond with the VINs who have installed the given package.
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Package ID and if no VINs are found, it will respond with a 'No VINs have this package installed' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="WL-B4-9">[WL-B4-9](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B4-1) SOTA Core persists new Component to SOTA Core Database</a>
+
+SOTA Core can persist new Component data to the SOTA Core Database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Component data and if a new database entry is created, it will respond with a 'Success' message.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an INSERT operation with the new Component data and if the VIN already exists, it will respond with a 'Record exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
 
