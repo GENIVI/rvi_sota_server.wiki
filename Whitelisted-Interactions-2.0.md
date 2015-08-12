@@ -22,6 +22,12 @@
     - [WL-B1-19](#WL-B1-19) Web Browser sends a GET Queued Request to Web Server.
     - [WL-B1-20](#WL-B1-20) Web Browser sends Search VINs Request to Web Server.
     - [WL-B1-21](#WL-B1-21) Web Browser sends the binary package and its metadata to Web Server.
+    - [WL-B1-22](#WL-B1-22) Web Browser sends Search Filters Request to Web Server.
+    - [WL-B1-23](#WL-B1-23) Web Browser sends List Filters Request to Web Server.
+    - [WL-B1-24](#WL-B1-24) Web Browser sends Update Filter Request to Web Server.
+    - [WL-B1-25](#WL-B1-25) Web Browser sends Delete Filter Request to Web Server.
+    - [WL-B1-26](#WL-B1-26) Web Browser sends Update Package Request to Web Server.
+    - [WL-B1-27](#WL-B1-27) Web Browser sends View Packages per VIN Request to Web Server.
 
 
 2. [B2](#b-2) Web Server - SOTA Core
@@ -34,11 +40,17 @@
     - [WL-B2-7](#WL-B2-7) Web Server sends Search VINs Request to SOTA Core.
     - [WL-B2-8](#WL-B2-8) Web Server sends the new package metadata to SOTA Core.
 
+
 3. [B3](#b-3) Web Server - External Resolver
     - [WL-B3-1](#WL-B3-1) Web Server sends new package data to External Resolver.
     - [WL-B3-2](#WL-B3-2) Web Server sends new VIN to External Resolver.
     - [WL-B3-3](#WL-B3-3) Web Server sends filter-to-package association to External Resolver.
     - [WL-B3-4](#WL-B3-4) Web Server sends new filter data to External Resolver.
+    - [WL-B3-5](#WL-B5-1) Web Server sends Resolve VIN Request to External Resolver.
+    - [WL-B3-6](#WL-B3-6) Web Server sends Search Filters Request to External Resolver.
+    - [WL-B3-7](#WL-B3-7) Web Server sends List Filters Request to External Resolver.
+    - [WL-B3-8](#WL-B3-8) Web Server sends Update Filter Request to External Resolver.
+    - [WL-B3-9](#WL-B3-9) Web Server sends Delete Filter Request to External Resolver.
 
 
 4. [B4](#b-4) SOTA Core - SOTA Core Database
@@ -47,6 +59,7 @@
     - [WL-B4-3](#WL-B4-3) SOTA Core looks-up Package ID in SOTA Core Database.
     - [WL-B4-4](#WL-B4-4) SOTA Core looks-up Updates in SOTA Core Database.
     - [WL-B4-5](#WL-B4-5) SOTA Core looks-up VINs in SOTA Core Database.
+
 
 5. [B5](#b-5) SOTA Core - External Resolver
     - [WL-B5-1](#WL-B5-1) SOTA Core sends Resolve VIN Request to External Resolver.
@@ -60,6 +73,9 @@
     - [WL-B6-5](#WL-B6-5) External Resolver looks-up Package ID filters in External Resolver Database.
     - [WL-B6-6](#WL-B6-6) External Resolver looks-up VIN in External Resolver Database.
     - [WL-B6-7](#WL-B6-7) External Resolver looks-up Package Dependencies in External Resolver Database.
+    - [WL-B6-8](#WL-B6-8) External Resolver looks-up Filters in External Resolver Database.
+    - [WL-B6-9](#WL-B6-9) External Resolver updates Filters in External Resolver Database.
+    - [WL-B6-10](#WL-B6-10) External Resolver deletes Filters in External Resolver Database.
 
 
 7. [B7](#b-7) SOTA Core - RVI Node Server
@@ -71,6 +87,7 @@
     - [WL-B7-6](#WL-B7-6) SOTA Core sends "Finalize Download" notification to RVI Node Server.
     - [WL-B7-7](#WL-B7-7) RVI Node Server sends Install Report to SOTA Core.
 
+
 8. [B8](#b-8) RVI Node Server - RVI Node Client
     - [WL-B8-1](#WL-B8-1) RVI Node Server sends "Software Update Available" notification to RVI Node Client.
     - [WL-B8-2](#WL-B8-2) RVI Node Server sends "Start Download" notification to RVI Node Client.
@@ -78,6 +95,7 @@
     - [WL-B8-4](#WL-B8-4) RVI Node Server sends "Finalize Download" notification to RVI Node Client.
     - [WL-B8-5](#WL-B8-5) RVI Node Client sends Install Report to RVI Node Server.
     - [WL-B8-6](#WL-B8-6) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server.
+
 
 9. [B9](#b-9) RVI Node Client- SOTA Client
     - [WL-B9-1](#WL-B9-1) RVI Node Client sends "Software Update Available" notification to SOTA Client.
@@ -87,6 +105,7 @@
     - [WL-B9-5](#WL-B9-5) RVI Node Client sends "Finalize Download" notification to SOTA Client.
     - [WL-B9-6](#WL-B9-6) SOTA Client sends Install Report to RVI Node Client.
 
+
 10. [B10](#b-10) SOTA Client - Software Loading Manager
     - [WL-B10-1](#WL-B10-1) SOTA Client sends "Software Update Available" notification to Software Loading Manager.
     - [WL-B10-2](#WL-B10-2) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client.
@@ -95,12 +114,16 @@
     - [WL-B10-5](#WL-B10-5) SOTA Client sends lowest numbered data block to Software Loading Manager.
     - [WL-B10-6](#WL-B10-6) Software Loading Manager sends Install Report to SOTA Client.
 
+
 11. [B11](#b-11) Charging & Billing API - SOTA Core
+
 
 12. [B12](#b-12) Logistics & Provisioning API - SOTA Core
 
+
 13. [B13](#b-13) Web Server - Physical Package Repository / Filesystem
     - [WL-B13-1](#WL-B13-1) Web Server sends the binary package to Filesystem.
+
 
 ## <a name="b-1">[B-1](#) Web Browser - Web Server</a>
 
@@ -222,7 +245,7 @@ The Web Browser can send a Search VINs Request to the Web Server using JSON over
 
    * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if a request is processed without errors, it will respond with a list of VINs matching the search criteria in the response body and a 200 status code.
    * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if there are no VINs matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
-   * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+   * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
 
 ### <a name="WL-B1-21">[WL-B1-21](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-21) Web Browser sends the binary package and its metadata to Web Server</a>
 
@@ -237,6 +260,54 @@ The Web Browser can upload a binary package and a POST request for its associate
   * Upon the Web Browser's request, Web Server can receive the metadata associated with a new package and if
     SOTA Core fails to authenticate, it will respond with an 'Authentication Failed' message in the response 
     body and a 404 status code.
+
+### <a name="WL-B1-22">[WL-B1-22](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-22) Web Browser sends Search Filters Request to Web Server</a>
+
+The Web Browser can send a Search Filters Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a Search Filters Request process and if a request is processed without errors, it will respond with a list of Filters matching the search criteria in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Search Filters Request process and if there are no Filters matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Search Filters Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B1-23">[WL-B1-23](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-23) Web Browser sends List Filters Request to Web Server</a>
+
+The Web Browser can send a List Filters Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a Search List Request process and if a request is processed without errors, it will respond with a list of available Filters in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Search Filters Request process and if there are no available Filters, it will respond with an empty list in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a List Filters Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B1-24">[WL-B1-24](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-24) Web Browser sends Update Filter Request to Web Server</a>
+
+The Web Browser can send a Update Filter Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a Update Filter Request process and if a request is processed without errors, it will respond with a list of available Filters in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Update Filter Request process and if there is no Filter with the given Filter ID, it will respond with a 'Filter does not exist' message in the response body and a 409 status code.
+   * Upon the Web Browser's request, the Web Server can start a Update Filter Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B1-25">[WL-B1-25](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-25) Web Browser sends Delete Filter Request to Web Server</a>
+
+The Web Browser can send a Delete Filter Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a Delete Filter Request process and if a request is processed without errors, it will respond with a list of available Filters in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a Delete Filter Request process and if there is no Filter with the given Filter ID, it will respond with a 'Filter does not exist' message in the response body and a 409 status code.
+   * Upon the Web Browser's request, the Web Server can start a Delete Filter Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B1-26">[WL-B1-26](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-26) Web Browser sends Update Packages per VIN Request to Web Server</a>
+
+The Web Browser can send an Update Packages per VIN Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start an Update Packages per VIN Request process and if a request is processed without errors, it will respond with the modified package data for the selected VIN in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start an Update Packages per VIN Request process and if the given VIN does not exist, it will respond with a 'VIN does not exist' message in the response body and a 409 status code.
+   * Upon the Web Browser's request, the Web Server can start an Update Packages per VIN Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B1-27">[WL-B1-27](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-26) Web Browser sends View Packages per VIN Request to Web Server</a>
+
+The Web Browser can send a View Packages per VIN Request to the Web Server using JSON over HTTP on port 80.
+
+   * Upon the Web Browser's request, the Web Server can start a View Packages per VIN Request process and if a request is processed without errors, it will respond with the installed packages on the selected VIN in the response body and a 200 status code.
+   * Upon the Web Browser's request, the Web Server can start a View Packages per VIN Request process and if the given VIN does not exist, it will respond with a 'VIN does not exist' message in the response body and a 409 status code.
+   * Upon the Web Browser's request, the Web Server can start a Update Package per VIN Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
 
 
 ## <a name="b-2">[B-2](#) Web Server - SOTA Core</a>
@@ -342,6 +413,44 @@ The Web Server can send a new Filter's data to the External Resolver using JSON 
    * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if a database entry already exists, it will respond with a 'Filter already exists' message in the response body and a 409 status code.
    * Upon the Web Server's request, the External Resolver can start a new Filter insertion process and if the Filter expression fails validation, it will respond with a 'Filter failed validation' message in the response body and a 406 status code.
 
+### <a name="WL-B3-5">[WL-B3-5](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B3-5) Web Server sends Resolve VIN Request to External Resolver</a>
+
+Web Server can send a Resolve VIN request to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the External Resolver can resolve the dependencies for all VINs involved and if the request is processed without errors, it will respond with the subset of all VINs that passed all filters in the response body and a 200 status code.
+   * Upon Web Server's request, the External Resolver can resolve the dependencies for all VINs involved and if no filters are associated with the package, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+### <a name="WL-B3-6">[WL-B3-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B3-6) Web Server sends Search Filters Request to External Resolver</a>
+
+The Web Server can send a Search Filters Request to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the External Resolver can start a Search Filters Request process and if a request is processed without errors, it will respond with a list of Filters matching the search criteria in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a Search Filters Request process and if there are no Filters matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a Search Filters Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B3-7">[WL-B3-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B3-7) Web Server sends List Filters Request to External Resolver</a>
+
+The Web Server can send a List Filters Request to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the External Resolver can start a Search List Request process and if a request is processed without errors, it will respond with a list of available Filters in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a Search Filters Request process and if there are no available Filters, it will respond with an empty list in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a List Filters Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B3-8">[WL-B3-8](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B3-8) Web Server sends Update Filter Request to External Resolver</a>
+
+The Web Server can send a Update Filter Request to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the External Resolver can start a Update Filter Request process and if a request is processed without errors, it will respond with a list of available Filters in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a Update Filter Request process and if there is no Filter with the given Filter ID, it will respond with a 'Filter does not exist' message in the response body and a 409 status code.
+   * Upon the Web Server's request, the External Resolver can start a Update Filter Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B3-9">[WL-B3-9](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B3-9) Web Server sends Delete Filter Request to Web Server</a>
+
+The Web Server can send a Delete Filter Request to the External Resolver using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the External Resolver can start a Delete Filter Request process and if a request is processed without errors, it will respond with a list of available Filters in the response body and a 200 status code.
+   * Upon the Web Server's request, the External Resolver can start a Delete Filter Request process and if there is no Filter with the given Filter ID, it will respond with a 'Filter does not exist' message in the response body and a 409 status code.
+   * Upon the Web Server's request, the External Resolver can start a Delete Filter Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
 
 
 ## <a name="b-4">[B-4](#) SOTA Core - SOTA Core Database</a>
@@ -456,6 +565,32 @@ The External Resolver can perform a lookup operation for all the package depende
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given VIN and if an entry is found, it will respond with all the software dependencies for the given VIN data.
    * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given VIN and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="WL-B6-8">[WL-B6-8](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B6-8) External Resolver looks-up Filters in External Resolver Database</a>
+
+The External Resolver can perform a lookup operation for all the Filters to the Resolver database in the Database Server over TCP on port 3306.
+
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given Filter ID or IDs and if an entry is found, it will respond with all the software dependencies for the given VIN data.
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given Filter ID or IDs and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="WL-B6-9">[WL-B6-9](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B6-9) External Resolver updates Filters in External Resolver Database</a>
+
+The External Resolver can perform an update operation for one or many Filters to the Resolver database in the Database Server over TCP on port 3306.
+
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an UPDATE operation with the given Filter ID or IDs and if an entry is found, it will respond with the number of Filters correctly updated.
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an UPDATE operation with the given Filter ID or IDs and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+
+### <a name="WL-B6-10">[WL-B6-10](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B6-10) External Resolver deletes Filters in External Resolver Database</a>
+
+The External Resolver can perform a delete operation for one or many Filters to the Resolver database in the Database Server over TCP on port 3306.
+
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a DELETE operation with the given Filter ID or IDs and if an entry is found, it will respond with the number of Filters deleted.
+   * If the External Resolver authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a DELETE operation with the given Filter ID or IDs and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
 
 
 ## <a name="b-7">[B-7](#) SOTA Core - RVI Node Server</a>
