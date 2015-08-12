@@ -21,6 +21,7 @@
     - [WL-B1-18](#WL-B1-18) Web Browser sends a List Queue Package Request to Web Server.
     - [WL-B1-19](#WL-B1-19) Web Browser sends a GET Queued Request to Web Server.
     - [WL-B1-20](#WL-B1-20) Web Browser sends Search VINs Request to Web Server.
+    - [WL-B1-21](#WL-B1-21) Web Browser sends the binary package and its metadata to Web Server.
 
 
 2. [B2](#b-2) Web Server - SOTA Core
@@ -30,7 +31,8 @@
     - [WL-B2-4](#WL-B2-4) Web Server sends Queue Package Request to SOTA Core.
     - [WL-B2-5](#WL-B2-5) Web Server sends List Queue Package Request to SOTA Core.
     - [WL-B2-6](#WL-B2-6) Web Server sends a GET Queued Request to SOTA Core.
-    - [WL-B2-7](#WL-B2-7) Web Browser sends Search VINs Request to Web Server.
+    - [WL-B2-7](#WL-B2-7) Web Server sends Search VINs Request to SOTA Core.
+    - [WL-B2-8](#WL-B2-8) Web Server sends the new package metadata to SOTA Core.
 
 3. [B3](#b-3) Web Server - External Resolver
     - [WL-B3-1](#WL-B3-1) Web Server sends new package data to External Resolver.
@@ -39,19 +41,18 @@
     - [WL-B3-4](#WL-B3-4) Web Server sends new filter data to External Resolver.
 
 
-3. [B4](#b-4) SOTA Core - SOTA Core Database
+4. [B4](#b-4) SOTA Core - SOTA Core Database
     - [WL-B4-1](#WL-B4-1) SOTA Core persists new VIN to SOTA Core Database.
     - [WL-B4-2](#WL-B4-2) SOTA Core persists new package data to SOTA Core Database.
     - [WL-B4-3](#WL-B4-3) SOTA Core looks-up Package ID in SOTA Core Database.
     - [WL-B4-4](#WL-B4-4) SOTA Core looks-up Updates in SOTA Core Database.
     - [WL-B4-5](#WL-B4-5) SOTA Core looks-up VINs in SOTA Core Database.
 
-
-4. [B5](#b-5) SOTA Core - External Resolver
+5. [B5](#b-5) SOTA Core - External Resolver
     - [WL-B5-1](#WL-B5-1) SOTA Core sends Resolve VIN Request to External Resolver.
 
 
-5. [B6](#b-6) External Resolver - External Resolver Database
+6. [B6](#b-6) External Resolver - External Resolver Database
     - [WL-B6-1](#WL-B6-1) External Resolver persists new VIN to External Resolver Database.
     - [WL-B6-2](#WL-B6-2) External Resolver persists new package data to External Resolver Database.
     - [WL-B6-3](#WL-B6-3) External Resolver persists new filter data to External Resolver Database.
@@ -61,7 +62,7 @@
     - [WL-B6-7](#WL-B6-7) External Resolver looks-up Package Dependencies in External Resolver Database.
 
 
-6. [B7](#b-7) SOTA Core - RVI Node Server
+7. [B7](#b-7) SOTA Core - RVI Node Server
     - [WL-B7-1](#WL-B7-1) SOTA Core sends Software Update Metadata for VIN to RVI Node Server.
     - [WL-B7-2](#WL-B7-2) SOTA Core sends "Software Update Available" notification to RVI Node Server.
     - [WL-B7-3](#WL-B7-3) RVI Node Server sends "Initiate Software Download" notification to SOTA Core.
@@ -70,14 +71,15 @@
     - [WL-B7-6](#WL-B7-6) SOTA Core sends "Finalize Download" notification to RVI Node Server.
     - [WL-B7-7](#WL-B7-7) RVI Node Server sends Install Report to SOTA Core.
 
-7. [B8](#b-8) RVI Node Server - RVI Node Client
+8. [B8](#b-8) RVI Node Server - RVI Node Client
     - [WL-B8-1](#WL-B8-1) RVI Node Server sends "Software Update Available" notification to RVI Node Client.
     - [WL-B8-2](#WL-B8-2) RVI Node Server sends "Start Download" notification to RVI Node Client.
     - [WL-B8-3](#WL-B8-3) RVI Node Server sends lowest numbered data block to RVI Node Client.
     - [WL-B8-4](#WL-B8-4) RVI Node Server sends "Finalize Download" notification to RVI Node Client.
     - [WL-B8-5](#WL-B8-5) RVI Node Client sends Install Report to RVI Node Server.
+    - [WL-B8-6](#WL-B8-6) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server.
 
-8. [B9](#b-9) RVI Node Client- SOTA Client
+9. [B9](#b-9) RVI Node Client- SOTA Client
     - [WL-B9-1](#WL-B9-1) RVI Node Client sends "Software Update Available" notification to SOTA Client.
     - [WL-B9-2](#WL-B9-2) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server.
     - [WL-B9-3](#WL-B9-3) RVI Node Client sends "Start Download" notification to SOTA Client.
@@ -85,7 +87,7 @@
     - [WL-B9-5](#WL-B9-5) RVI Node Client sends "Finalize Download" notification to SOTA Client.
     - [WL-B9-6](#WL-B9-6) SOTA Client sends Install Report to RVI Node Client.
 
-9. [B10](#b-10) SOTA Client - Software Loading Manager
+10. [B10](#b-10) SOTA Client - Software Loading Manager
     - [WL-B10-1](#WL-B10-1) SOTA Client sends "Software Update Available" notification to Software Loading Manager.
     - [WL-B10-2](#WL-B10-2) Software Loading Manager sends "Initiate Software Download" notification to SOTA Client.
     - [WL-B10-3](#WL-B10-3) SOTA Client sends "Initiate Software Download" notification to RVI Node Client.
@@ -93,11 +95,12 @@
     - [WL-B10-5](#WL-B10-5) SOTA Client sends lowest numbered data block to Software Loading Manager.
     - [WL-B10-6](#WL-B10-6) Software Loading Manager sends Install Report to SOTA Client.
 
-10. [B11](#b-11) Charging & Billing API - SOTA Core
+11. [B11](#b-11) Charging & Billing API - SOTA Core
 
-11. [B12](#b-12) Logistics & Provisioning API - SOTA Core
+12. [B12](#b-12) Logistics & Provisioning API - SOTA Core
 
-
+13. [B13](#b-13) Web Server - Physical Package Repository / Filesystem
+    - [WL-B13-1](#WL-B13-1) Web Server sends the binary package to Filesystem.
 
 ## <a name="b-1">[B-1](#) Web Browser - Web Server</a>
 
@@ -221,6 +224,21 @@ The Web Browser can send a Search VINs Request to the Web Server using JSON over
    * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if there are no VINs matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
    * Upon the Web Browser's request, the Web Server can start a Search VINs Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
+### <a name="WL-B1-21">[WL-B1-21](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B1-21) Web Browser sends the binary package and its metadata to Web Server</a>
+
+The Web Browser can upload a binary package and a POST request for its associated data to the Web Server.
+
+  * Upon the Web Browser's request, the Web Server can receive a binary package and its associated metadata
+    and perform an Upload New Package process and if the request is processed without errors, it will respond
+    with a message informing for successful persistence in the response body and a 200 status code.
+  * Upon the Web Browser's request, the Web Server can receive a binary package and its associated metadata
+    and perform an Upload New Package process and if the request is processed with errors, it will respond
+    with a message informing for the generated error in the response body and a 500 status code.
+  * Upon the Web Browser's request, Web Server can receive the metadata associated with a new package and if
+    SOTA Core fails to authenticate, it will respond with an 'Authentication Failed' message in the response 
+    body and a 404 status code.
+
+
 ## <a name="b-2">[B-2](#) Web Server - SOTA Core</a>
 
 ### <a name="WL-B2-1">[WL-B2-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-1) Web Server sends new package data to SOTA Core</a>
@@ -268,13 +286,27 @@ The Web Server can send a get Queued Package Request to the SOTA Core using JSON
    * Upon the Web Server's request, the SOTA Core can start a get Queued Package Request process and if there are no pending update requests, it will respond with an empty list of queued update requests in the response body and a 200 status code.
    * Upon the Web Server's request, the SOTA Core can start a get Queued Package Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
 
-### <a name="WL-B2-6">[WL-B2-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-6) Web Server sends Search VINs Request to SOTA Core</a>
+### <a name="WL-B2-7">[WL-B2-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-7) Web Server sends Search VINs Request to SOTA Core</a>
 
 The Web Server can send a Search VINs Request to the SOTA Core using JSON over HTTP on port 80.
 
    * Upon the Web Server's request, SOTA Core can start a Search VINs Request process and if a request is processed without errors, it will respond with a list of VINs matching the search criteria in the response body and a 200 status code.
    * Upon the Web Server's request, SOTA Core can start a Search VINs Request process and if there are no VINs matching the search criteria, it will respond with an empty list in the response body and a 200 status code.
    * Upon the Web Server's request, SOTA Core can start a Search VINs Request process and if no filters are associated with the one of the packages, it will respond with a 'No filters associated with package' message in the response body and a 404 status code.
+
+### <a name="WL-B2-8">[WL-B2-8](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-8) Web Server sends the new package metadata to SOTA Core</a>
+
+The Web Server can send the new package metadata to SOTA Core.
+
+  * Upon the Web Server's request, SOTA Core can receive the metadata associated with a new package
+    and perform an Upload New Package process and if the request is processed without errors, it will respond
+    with a message informing for successful persistence in the response body and a 200 status code.
+  * Upon the Web Server's request, SOTA Core can receive the metadata associated with a new package
+    and perform an Upload New Package process and if the request is processed with errors, it will respond
+    with a message informing for the generated error in the response body and a 500 status code.
+  * Upon the Web Server's request, SOTA Core can receive the metadata associated with a new package and if SOTA
+    Core fails to authenticate, it will respond with an 'Authentication Failed' message in the response body
+    and a 404 status code.
 
 
 ## <a name="b-3">[B-3](#) Web Server - External Resolver</a>
@@ -505,6 +537,10 @@ RVI Node Server can send a "Finalize Download" notification to RVI Node Client.
 
 RVI Node Client can send an Install Report to the RVI Node Server.
 
+### <a name="WL-B8-6">[WL-B8-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B8-6) RVI Node Client sends "Initiate Software Download" notification to RVI Node Server</a>
+
+The RVI Node Client can send "Initiate Software Download" notification to RVI Node Server.
+
 
 ## <a name="b-9">[B-9](#) RVI Node Client- SOTA Client</a>
 
@@ -598,3 +634,15 @@ Software Loading Manager can send an Install Report to SOTA Client the using JSO
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the installation was finished without errors, it will respond with '*Package ID* success' in the response body and a 200 status code.
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the VIN is already marked as complete, it will respond with '*Package ID* failed' in the response body and a 409 status code.
    * Upon the Software Loading Manager's request, SOTA Client can accept the Install Report and if the VIN is already marked as failed, it will respond with '*Package ID* failed' in the response body and a 409 status code.
+
+
+## <a name="b-13">[B-13](#) Web Server - Physical Package Repository / Filesystem</a>
+
+### <a name="WL-B13-1">[WL-B13-1](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B13-1) Web Server sends the binary package to Filesystem</a>
+
+The Web Server can upload a binary package  to the Filesystem.
+
+  * Upon the Web Server's request, the Filesystem can write a binary package if the request is processed
+    without errors, it will respond with a success error code.
+  * Upon the Web Server's request, the Filesystem can write a binary package if the request is processed
+    with errors, it will respond with a failure error code.
