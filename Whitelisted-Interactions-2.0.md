@@ -26,7 +26,7 @@
     - [WL-B1-23](#WL-B1-23) Web Browser sends List Filters Request to Web Server.
     - [WL-B1-24](#WL-B1-24) Web Browser sends Update Filter Request to Web Server.
     - [WL-B1-25](#WL-B1-25) Web Browser sends Delete Filter Request to Web Server.
-    - [WL-B1-26](#WL-B1-26) Web Browser sends Update Package Request to Web Server.
+    - [WL-B1-26](#WL-B1-26) Web Browser sends Updates Packages per VIN Request to Web Server.
     - [WL-B1-27](#WL-B1-27) Web Browser sends View Packages per VIN Request to Web Server.
 
 
@@ -39,6 +39,8 @@
     - [WL-B2-6](#WL-B2-6) Web Server sends a GET Queued Request to SOTA Core.
     - [WL-B2-7](#WL-B2-7) Web Server sends Search VINs Request to SOTA Core.
     - [WL-B2-8](#WL-B2-8) Web Server sends the new package metadata to SOTA Core.
+    - [WL-B2-9](#WL-B2-9) Web Server sends Updates Packages per VIN Request to SOTA Core.
+    - [WL-B2-10](#WL-B2-10) Web Server sends View Packages per VIN Request to SOTA Core.
 
 
 3. [B3](#b-3) Web Server - External Resolver
@@ -59,6 +61,8 @@
     - [WL-B4-3](#WL-B4-3) SOTA Core looks-up Package ID in SOTA Core Database.
     - [WL-B4-4](#WL-B4-4) SOTA Core looks-up Updates in SOTA Core Database.
     - [WL-B4-5](#WL-B4-5) SOTA Core looks-up VINs in SOTA Core Database.
+    - [WL-B4-6](#WL-B4-6) SOTA Core looks-up for Packages per VIN in SOTA Core Database.
+    - [WL-B4-7](#WL-B4-7) SOTA Core updates Packages per VIN in SOTA Core Database.
 
 
 5. [B5](#b-5) SOTA Core - External Resolver
@@ -379,6 +383,23 @@ The Web Server can send the new package metadata to SOTA Core.
     Core fails to authenticate, it will respond with an 'Authentication Failed' message in the response body
     and a 404 status code.
 
+### <a name="WL-B2-9">[WL-B2-9](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-9) Web Server sends Update Packages per VIN Request to SOTA Core</a>
+
+The Web Server can send an Update Packages per VIN Request to the SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the SOTA Core can start an Update Packages per VIN Request process and if a request is processed without errors, it will respond with the modified package data for the selected VIN in the response body and a 200 status code.
+   * Upon the Web Server's request, the SOTA Core can start an Update Packages per VIN Request process and if the given VIN does not exist, it will respond with a 'VIN does not exist' message in the response body and a 409 status code.
+   * Upon the Web Server's request, the SOTA Core can start an Update Packages per VIN Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+### <a name="WL-B2-10">[WL-B2-10](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B2-10) Web Server sends View Packages per VIN Request to SOTA Core</a>
+
+The Web Server can send a View Packages per VIN Request to the SOTA Core using JSON over HTTP on port 80.
+
+   * Upon the Web Server's request, the SOTA Core can start a View Packages per VIN Request process and if a request is processed without errors, it will respond with the installed packages on the selected VIN in the response body and a 200 status code.
+   * Upon the Web Server's request, the SOTA Core can start a View Packages per VIN Request process and if the given VIN does not exist, it will respond with a 'VIN does not exist' message in the response body and a 409 status code.
+   * Upon the Web Server's request, the SOTA Core can start a Update Package per VIN Request process and if an error occurs, it will respond with an error message in the response body and a 404 status code.
+
+
 
 ## <a name="b-3">[B-3](#) Web Server - External Resolver</a>
 
@@ -493,6 +514,22 @@ SOTA Core can perform a lookup operation for VINs matching the given criteria in
 
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given search criteria and if an entry is found, it will respond with the VINs' data.
    * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given search criteria and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="WL-B4-6">[WL-B4-6](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B4-6) SOTA Core looks-up for Packages per VIN in SOTA Core Database</a>
+
+SOTA Core can perform a lookup operation for the installed Packages on a given VIN in the SOTAServer database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform a SELECT operation with the given VIN and if an entry is found, it will respond with Package data associated with the VIN.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given VIN and if no entry is found, it will respond with a 'Record does not exists' message.
+   * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
+
+### <a name="WL-B4-7">[WL-B4-7](https://github.com/advancedtelematic/sota-server/wiki/Whitelisted-Interactions-2.0#WL-B4-7) SOTA Core updates Packages per VIN in SOTA Core Database</a>
+
+SOTA Core can perform an UPDATE operation for the packages associated with a given VIN in the SOTAServer database in the Database Server over TCP on port 3306.
+
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an UPDATE operation with the package data for the selected VIN and if an entry is found, it will respond with the VINs' data.
+   * If SOTA Core authenticates successfully with the correct Username/Password credentials, upon its request, the Database Server can perform an SELECT operation with the given VIN and if no entry is found, it will respond with a 'Record does not exists' message.
    * If SOTA Server does not authenticate successfully due to incorrect Username/Password credentials against the Database Server, the Database Server should reject the connection.
 
 
