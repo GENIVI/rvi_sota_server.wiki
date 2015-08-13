@@ -1,4 +1,4 @@
- ## <a name='TOC'>List of whitelisted interactions per boundary</a>
+## <a name='TOC'>List of whitelisted interactions per boundary</a>
 
 1. [B1](#b-1) Web Browser - Web Server
     - [WL-B1-1](#WL-B1-1) Web Server sends index.html page to Web Browser.
